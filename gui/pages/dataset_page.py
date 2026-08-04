@@ -1,0 +1,222 @@
+"""
+Dataset Page for GenAI Prompt Intelligence & Analytics System.
+Displays the full database records in a paginated table.
+Supports real-time search, filters (winner, type), and CSV exports.
+"""
+import os
+import customtkinter as ctk
+import pandas as pd
+from gui.theme import COLORS, FONTS, SHAPES
+from gui.widgets.table_frame import TableFrame
+from utils.state import AppState
+from utils.logger import get_logger
+
+logger = get_logger()
+
+class DatasetPage(ctk.CTkFrame):
+    """
+    Page displaying parsed records from dataset.txt.
+    """
+    def __init__(self, master, app_controller, **kwargs):
+        super().__init__(master=master, fg_color="transparent", **kwargs)
+        self.app = app_controller
+        self.state = AppState()
+        
+        # Grid layout
+        self.grid_columnconfigure(0, weight=1)
+        self.grid_rowconfigure(2, weight=1) # Table area takes rest
+        
+        # Title
+        self.lbl_title = ctk.CTkLabel(
+            master=self,
+            text="Dataset Overview",
+            font=FONTS["title"],
+            text_color=COLORS["text_primary"],
+            anchor="w"
+        )
+        self.lbl_title.grid(row=0, column=0, padx=10, pady=(0, 15), sticky="w")
+        
+        # 1. Filter Control Panel
+        self.filter_panel = ctk.CTkFrame(self, fg_color=COLORS["card"], corner_radius=SHAPES["card_radius"])
+        self.filter_panel.grid(row=1, column=0, sticky="ew", padx=10, pady=(0, 15))
+        
+        # Search Box
+        self.lbl_search = ctk.CTkLabel(self.filter_panel, text="Search Prompt:", font=FONTS["caption_bold"], text_color=COLORS["text_secondary"])
+        self.lbl_search.pack(side="left", padx=(15, 5), pady=12)
+        
+        self.search_val = ctk.StringVar()
+        self.search_val.trace_add("write", self._on_filter_changed)
+        self.entry_search = ctk.CTkEntry(
+            self.filter_panel,
+            placeholder_text="Enter text to search...",
+            textvariable=self.search_val,
+            width=200,
+            corner_radius=SHAPES["button_radius"],
+            fg_color=COLORS["bg"],
+            border_color=COLORS["border"],
+            text_color=COLORS["text_primary"]
+        )
+        self.entry_search.pack(side="left", padx=5, pady=12)
+        
+        # Type Filter
+        self.lbl_type = ctk.CTkLabel(self.filter_panel, text="Record Type:", font=FONTS["caption_bold"], text_color=COLORS["text_secondary"])
+        self.lbl_type.pack(side="left", padx=(15, 5), pady=12)
+        
+        self.type_filter = ctk.CTkOptionMenu(
+            self.filter_panel,
+            values=["All", "Comparison", "Review"],
+            command=self._on_filter_changed_option,
+            corner_radius=SHAPES["button_radius"],
+            fg_color=COLORS["primary"],
+            button_color=COLORS["primary"],
+            button_hover_color=COLORS["hover"]
+        )
+        self.type_filter.pack(side="left", padx=5, pady=12)
+        
+        # Winner Filter
+        self.lbl_winner = ctk.CTkLabel(self.filter_panel, text="Winner Model:", font=FONTS["caption_bold"], text_color=COLORS["text_secondary"])
+        self.lbl_winner.pack(side="left", padx=(15, 5), pady=12)
+        
+        self.winner_filter = ctk.CTkOptionMenu(
+            self.filter_panel,
+            values=["All", "ChatGPT", "Claude", "Gemini", "Llama", "Tie"],
+            command=self._on_filter_changed_option,
+            corner_radius=SHAPES["button_radius"],
+            fg_color=COLORS["primary"],
+            button_color=COLORS["primary"],
+            button_hover_color=COLORS["hover"]
+        )
+        self.winner_filter.pack(side="left", padx=5, pady=12)
+        
+        # Reset button
+        self.btn_reset = ctk.CTkButton(
+            self.filter_panel,
+            text="Reset Filters",
+            width=90,
+            corner_radius=SHAPES["button_radius"],
+            fg_color=COLORS["bg"],
+            text_color=COLORS["text_primary"],
+            hover_color=COLORS["hover"],
+            command=self.reset_filters
+        )
+        self.btn_reset.pack(side="right", padx=15, pady=12)
+        
+        # 2. Main Paginated Grid Table
+        self.table = TableFrame(
+            master=self,
+            headers=["ID", "Type", "Prompt / Review", "Response", "Winner"],
+            rows_per_page=15
+        )
+        self.table.grid(row=2, column=0, sticky="nsew", padx=10, pady=(0, 15))
+        
+        # 3. Actions Row
+        self.actions_container = ctk.CTkFrame(self, fg_color="transparent")
+        self.actions_container.grid(row=3, column=0, sticky="ew", padx=10)
+        
+        self.btn_export = ctk.CTkButton(
+            master=self.actions_container,
+            text="Export Filtered CSV",
+            font=FONTS["caption_bold"],
+            fg_color=COLORS["primary"],
+            hover_color=COLORS["hover"],
+            corner_radius=SHAPES["button_radius"],
+            command=self.export_csv
+        )
+        self.btn_export.pack(side="right")
+        
+        self.lbl_records_found = ctk.CTkLabel(
+            master=self.actions_container,
+            text="Records Found: 0",
+            font=FONTS["caption_bold"],
+            text_color=COLORS["text_secondary"]
+        )
+        self.lbl_records_found.pack(side="left")
+        
+        self.filtered_df = pd.DataFrame()
+        
+    def on_visible(self):
+        """Refreshes active records."""
+        self.apply_filters()
+        
+    def apply_search_filter(self, query):
+        """Allows receiving search text from the global topbar search."""
+        self.search_val.set(query) # Triggers apply_filters
+        
+    def reset_filters(self):
+        """Resets inputs to defaults."""
+        self.search_val.set("")
+        self.type_filter.set("All")
+        self.winner_filter.set("All")
+        self.apply_filters()
+        
+    def _on_filter_changed(self, *args):
+        self.apply_filters()
+        
+    def _on_filter_changed_option(self, val):
+        self.apply_filters()
+        
+    def apply_filters(self):
+        """Performs filter queries on AppState dataframes."""
+        df_rec = self.state.df_records
+        if df_rec is None or df_rec.empty:
+            return
+            
+        temp_df = df_rec.copy()
+        
+        # Filter 1: Search Query
+        q = self.search_val.get().strip().lower()
+        if q:
+            # Matches inside prompt, response or review
+            temp_df = temp_df[
+                (temp_df["Prompt"].str.lower().str.contains(q)) |
+                (temp_df["Response"].str.lower().str.contains(q)) |
+                (temp_df["Review"].str.lower().str.contains(q))
+            ]
+            
+        # Filter 2: Record Type
+        t = self.type_filter.get()
+        if t != "All":
+            temp_df = temp_df[temp_df["Type"] == t.lower()]
+            
+        # Filter 3: Winner Model
+        w = self.winner_filter.get()
+        if w != "All":
+            if w == "Tie":
+                temp_df = temp_df[temp_df["Winner"].str.lower().str.contains("tie")]
+            else:
+                temp_df = temp_df[temp_df["Winner"].str.lower().str.contains(w.lower())]
+                
+        self.filtered_df = temp_df
+        
+        # Populate Grid Table
+        table_rows = []
+        for idx, row in temp_df.iterrows():
+            rec_id = f"#{idx}"
+            rec_type = str(row["Type"]).capitalize()
+            
+            # Context cell combines Prompt and Review depending on block
+            context = row["Prompt"] if row["Type"] == "comparison" else row["Review"]
+            response = row["Response"] if row["Type"] == "comparison" else "N/A"
+            winner = row["Winner"] if row["Type"] == "comparison" else "N/A"
+            
+            # Strip newlines for a clean grid cell preview
+            context_clean = " ".join(context.split())
+            response_clean = " ".join(response.split())
+            
+            table_rows.append([rec_id, rec_type, context_clean, response_clean, winner])
+            
+        self.table.set_data(table_rows)
+        self.lbl_records_found.configure(text=f"Records Found: {len(temp_df)} (filtered from {len(df_rec)})")
+        
+    def export_csv(self):
+        """Saves filtered view as raw CSV."""
+        if self.filtered_df.empty:
+            return
+            
+        export_path = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+            "output", "exports", "filtered_dataset.csv"
+        )
+        self.filtered_df.to_csv(export_path, index=True)
+        self.app.update_status(f"Exported filtered rows to: {os.path.basename(export_path)}")
+        logger.info(f"Filtered dataset CSV exported to: {export_path}")

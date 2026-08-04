@@ -1,0 +1,179 @@
+2026-08-04 01:09:19,054 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-04 01:09:19,054 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-04 01:09:19,055 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-04 01:09:19,148 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-04 01:09:19,308 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-04 01:09:19,310 - GenAIPromptIntelligence - CRITICAL - System encountered a critical runtime failure: 'AppState' object is not callable
+Traceback (most recent call last):
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\main.py", line 27, in main
+    app.mainloop()
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\.venv\lib\site-packages\customtkinter\windows\ctk_tk.py", line 162, in mainloop
+    self._windows_set_titlebar_color(self._get_appearance_mode())
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\.venv\lib\site-packages\customtkinter\windows\ctk_tk.py", line 325, in _windows_set_titlebar_color
+    self.state(self._state_before_windows_set_titlebar_color)  # other states
+TypeError: 'AppState' object is not callable
+2026-08-04 01:10:39,758 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-04 01:10:39,758 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-04 01:10:39,758 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-04 01:10:39,765 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-04 01:10:39,865 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-04 01:10:47,021 - GenAIPromptIntelligence - ERROR - Failed to load page dashboard: transparency is not allowed for this attribute
+Traceback (most recent call last):
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\gui\app.py", line 192, in show_page
+    self.pages[page_key] = page_class(self.content_area, self)
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\gui\pages\dashboard_page.py", line 48, in __init__
+    self.card_total = StatCard(self.kpi_container, "Total Records", "0")
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\gui\widgets\stat_card.py", line 15, in __init__
+    super().__init__(
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\.venv\lib\site-packages\customtkinter\windows\widgets\ctk_frame.py", line 36, in __init__
+    self._border_color = ThemeManager.theme["CTkFrame"]["border_color"] if border_color is None else self._check_color_type(border_color)
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\.venv\lib\site-packages\customtkinter\windows\widgets\appearance_mode\appearance_mode_base_class.py", line 55, in _check_color_type
+    raise ValueError(f"transparency is not allowed for this attribute")
+ValueError: transparency is not allowed for this attribute
+2026-08-04 01:11:01,532 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-04 01:11:01,532 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-04 01:11:01,532 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-04 01:11:01,534 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-04 01:11:01,656 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-04 01:11:06,064 - GenAIPromptIntelligence - ERROR - Failed to load page dashboard: unknown font style "semibold"
+Traceback (most recent call last):
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\gui\app.py", line 192, in show_page
+    self.pages[page_key] = page_class(self.content_area, self)
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\gui\pages\dashboard_page.py", line 112, in __init__
+    self.loading = LoadingOverlay(self, message="Running comprehensive ML analysis pipeline...")
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\gui\widgets\loading_overlay.py", line 29, in __init__
+    self.lbl_msg = ctk.CTkLabel(
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\.venv\lib\site-packages\customtkinter\windows\widgets\ctk_label.py", line 107, in __init__
+    self._label = tkinter.Label(master=self,
+  File "C:\Users\MOKSH\AppData\Roaming\uv\python\cpython-3.10-windows-x86_64-none\lib\tkinter\__init__.py", line 3187, in __init__
+    Widget.__init__(self, master, 'label', cnf, kw)
+  File "C:\Users\MOKSH\AppData\Roaming\uv\python\cpython-3.10-windows-x86_64-none\lib\tkinter\__init__.py", line 2601, in __init__
+    self.tk.call(
+_tkinter.TclError: unknown font style "semibold"
+2026-08-04 01:11:22,867 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-04 01:11:22,867 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-04 01:11:22,873 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-04 01:11:22,873 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-04 01:11:23,002 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-04 01:12:45,519 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-04 01:12:45,519 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-04 01:12:45,519 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-04 01:12:45,519 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-04 01:12:45,644 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-04 01:13:28,164 - GenAIPromptIntelligence - INFO - User requested dataset reload.
+2026-08-04 01:13:28,164 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-04 01:17:16,764 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-04 01:17:16,764 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-04 01:17:16,764 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-04 01:17:16,764 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-04 01:17:16,883 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-04 01:22:05,964 - GenAIPromptIntelligence - ERROR - Failed to load page reports: ['progress_color'] are not supported arguments. Look at the documentation for supported arguments.
+Traceback (most recent call last):
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\gui\app.py", line 192, in show_page
+    self.pages[page_key] = page_class(self.content_area, self)
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\gui\pages\reports_page.py", line 56, in __init__
+    self.cb_battle = ctk.CTkCheckBox(self.config_panel, text="Model Battle Stats", variable=self.inc_battle, font=FONTS["caption"], text_color=COLORS["text_primary"], hover_color=COLORS["hover"], progress_color=COLORS["primary"], command=self.refresh_preview)
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\.venv\lib\site-packages\customtkinter\windows\widgets\ctk_checkbox.py", line 47, in __init__
+    super().__init__(master=master, bg_color=bg_color, width=width, height=height, **kwargs)
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\.venv\lib\site-packages\customtkinter\windows\widgets\core_widget_classes\ctk_base_class.py", line 46, in __init__
+    check_kwargs_empty(kwargs, raise_error=True)
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\.venv\lib\site-packages\customtkinter\windows\widgets\utility\utility_functions.py", line 18, in check_kwargs_empty
+    raise ValueError(f"{list(kwargs_dict.keys())} are not supported arguments. Look at the documentation for supported arguments.")
+ValueError: ['progress_color'] are not supported arguments. Look at the documentation for supported arguments.
+2026-08-04 21:42:22,642 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-04 21:42:22,642 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-04 21:42:22,642 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-04 21:42:22,642 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-04 21:42:23,426 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-04 21:47:08,182 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-04 21:47:08,182 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-04 21:47:08,182 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-04 21:47:08,182 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-04 21:47:08,487 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-04 21:47:51,903 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-04 21:47:52,972 - GenAIPromptIntelligence - CRITICAL - Startup crash: main thread is not in main loop
+Traceback (most recent call last):
+  File "c:\Users\MOKSH\OneDrive\Desktop\DMBI project\gui\app.py", line 96, in initialize_data_pipeline
+    self.update_splash_status("Generating visual UI assets...", 0.4)
+  File "c:\Users\MOKSH\OneDrive\Desktop\DMBI project\gui\app.py", line 132, in update_splash_status
+    self.after(0, lambda: self.lbl_splash_status.configure(text=text))
+  File "C:\Users\MOKSH\AppData\Roaming\uv\python\cpython-3.10-windows-x86_64-none\lib\tkinter\__init__.py", line 850, in after
+    name = self._register(callit)
+  File "C:\Users\MOKSH\AppData\Roaming\uv\python\cpython-3.10-windows-x86_64-none\lib\tkinter\__init__.py", line 1557, in _register
+    self.tk.createcommand(name, f)
+RuntimeError: main thread is not in main loop
+2026-08-04 21:48:24,535 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-04 21:49:06,626 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-05 00:18:38,999 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-05 00:18:38,999 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-05 00:18:38,999 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-05 00:18:39,000 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-05 00:18:39,155 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-05 00:25:11,217 - GenAIPromptIntelligence - ERROR - Failed to load page reports: ['progress_color'] are not supported arguments. Look at the documentation for supported arguments.
+Traceback (most recent call last):
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\gui\app.py", line 192, in show_page
+    self.pages[page_key] = page_class(self.content_area, self)
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\gui\pages\reports_page.py", line 56, in __init__
+    self.cb_battle = ctk.CTkCheckBox(self.config_panel, text="Model Battle Stats", variable=self.inc_battle, font=FONTS["caption"], text_color=COLORS["text_primary"], hover_color=COLORS["hover"], progress_color=COLORS["primary"], command=self.refresh_preview)
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\.venv\lib\site-packages\customtkinter\windows\widgets\ctk_checkbox.py", line 47, in __init__
+    super().__init__(master=master, bg_color=bg_color, width=width, height=height, **kwargs)
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\.venv\lib\site-packages\customtkinter\windows\widgets\core_widget_classes\ctk_base_class.py", line 46, in __init__
+    check_kwargs_empty(kwargs, raise_error=True)
+  File "C:\Users\MOKSH\OneDrive\Desktop\DMBI project\.venv\lib\site-packages\customtkinter\windows\widgets\utility\utility_functions.py", line 18, in check_kwargs_empty
+    raise ValueError(f"{list(kwargs_dict.keys())} are not supported arguments. Look at the documentation for supported arguments.")
+ValueError: ['progress_color'] are not supported arguments. Look at the documentation for supported arguments.
+2026-08-05 00:33:11,541 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-05 00:38:08,233 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-05 00:41:50,656 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-05 00:41:50,656 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-05 00:41:50,656 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-05 00:41:50,656 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-05 00:41:50,803 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-05 00:42:05,948 - GenAIPromptIntelligence - INFO - Changing appearance mode to: Light
+2026-08-05 00:54:20,517 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-05 00:54:20,548 - GenAIPromptIntelligence - WARNING - dataset.txt not found at c:\Users\MOKSH\OneDrive\Desktop\DMBI project\data\dataset.txt. Re-running generator...
+2026-08-05 00:54:58,004 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-05 00:54:58,092 - GenAIPromptIntelligence - WARNING - dataset.txt not found at c:\Users\MOKSH\OneDrive\Desktop\DMBI project\data\dataset.txt. Re-running generator...
+2026-08-05 00:55:42,954 - GenAIPromptIntelligence - INFO - Comprehensive analytical pre-computation completed successfully.
+2026-08-05 00:58:14,351 - GenAIPromptIntelligence - INFO - Global search requested for query: hi
+2026-08-05 00:59:36,593 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-05 00:59:36,593 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-05 00:59:36,593 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-05 00:59:36,593 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-05 00:59:36,805 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-05 00:59:53,951 - GenAIPromptIntelligence - INFO - Changing appearance mode to: Light
+2026-08-05 01:13:05,760 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-05 01:13:05,788 - GenAIPromptIntelligence - WARNING - dataset.txt not found at c:\Users\MOKSH\OneDrive\Desktop\DMBI project\data\dataset.txt. Re-running generator...
+2026-08-05 01:16:03,387 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-05 01:16:03,387 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-05 01:16:03,387 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-05 01:16:03,387 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-05 01:16:03,504 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-05 01:16:14,093 - GenAIPromptIntelligence - INFO - Changing appearance mode to: Light
+2026-08-05 01:25:35,863 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 394 (15%)
+2026-08-05 01:25:52,048 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 394 (15%)
+2026-08-05 01:26:06,690 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 394 (15%)
+2026-08-05 01:26:21,822 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 394 (15%)
+2026-08-05 01:26:38,513 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 394 (15%)
+2026-08-05 01:26:58,134 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 394 (15%)
+2026-08-05 01:27:15,089 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 394 (15%)
+2026-08-05 01:29:01,947 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 394 (15%)
+2026-08-05 01:29:21,063 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 394 (15%)
+2026-08-05 01:29:52,913 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-05 01:29:52,938 - GenAIPromptIntelligence - WARNING - dataset.txt not found at c:\Users\MOKSH\OneDrive\Desktop\DMBI project\data\dataset.txt. Re-running generator...
+2026-08-05 01:29:55,258 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 404 (15%)
+2026-08-05 01:31:21,986 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-05 01:31:21,986 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-05 01:31:21,986 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-05 01:31:21,989 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-05 01:31:22,104 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-05 01:31:23,762 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 404 (15%)
+2026-08-05 01:31:37,118 - GenAIPromptIntelligence - INFO - Changing appearance mode to: Light
+2026-08-05 01:41:26,150 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-05 01:41:28,214 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 404 (15%)
+2026-08-05 01:42:45,500 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-05 01:42:45,500 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-05 01:42:45,500 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-05 01:42:45,500 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-05 01:42:45,618 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-05 01:42:47,252 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 404 (15%)
