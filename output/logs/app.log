@@ -177,3 +177,70 @@ ValueError: ['progress_color'] are not supported arguments. Look at the document
 2026-08-05 01:42:45,500 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
 2026-08-05 01:42:45,618 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
 2026-08-05 01:42:47,252 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 404 (15%)
+2026-08-07 16:44:41,045 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-07 16:44:41,045 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-07 16:44:41,045 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-07 16:44:41,046 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-07 16:44:42,460 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-07 16:44:45,472 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 404 (15%)
+2026-08-07 16:47:54,223 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-07 16:47:54,224 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-07 16:47:54,224 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-07 16:47:54,225 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-07 16:47:54,318 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-07 16:47:58,514 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 404 (15%)
+2026-08-07 20:11:38,256 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-07 20:11:38,256 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-07 20:11:38,256 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-07 20:11:38,256 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-07 20:11:39,123 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-07 20:11:40,958 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 404 (15%)
+2026-08-07 20:14:30,624 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-07 20:14:30,624 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-07 20:14:30,625 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-07 20:14:30,625 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-07 20:14:30,721 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-07 20:14:31,958 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 404 (15%)
+2026-08-07 20:15:57,553 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-07 20:15:57,553 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-07 20:15:57,553 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-07 20:15:57,553 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-07 20:15:57,634 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-07 20:15:59,011 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 404 (15%)
+2026-08-07 20:26:11,316 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-07 20:26:11,317 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-07 20:26:11,317 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-07 20:26:11,318 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-07 20:26:12,389 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-07 20:26:15,910 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 404 (15%)
+2026-08-07 20:27:09,153 - GenAIPromptIntelligence - ERROR - Failed to load page reports: ['progress_color'] are not supported arguments. Look at the documentation for supported arguments.
+Traceback (most recent call last):
+  File "C:\Aditya\desktop\dmbi_project\Generative-Al-Prompt-Intelligence-Analytics-System\gui\app.py", line 194, in show_page
+    self.pages[page_key] = page_class(self.content_area, self)
+                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Aditya\desktop\dmbi_project\Generative-Al-Prompt-Intelligence-Analytics-System\gui\pages\reports_page.py", line 56, in __init__
+    self.cb_battle = ctk.CTkCheckBox(self.config_panel, text="Model Battle Stats", variable=self.inc_battle, font=FONTS["caption"], text_color=COLORS["text_primary"], hover_color=COLORS["hover"], progress_color=COLORS["primary"], command=self.refresh_preview)
+                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\site-packages\customtkinter\windows\widgets\ctk_checkbox.py", line 47, in __init__
+    super().__init__(master=master, bg_color=bg_color, width=width, height=height, **kwargs)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\site-packages\customtkinter\windows\widgets\core_widget_classes\ctk_base_class.py", line 46, in __init__
+    check_kwargs_empty(kwargs, raise_error=True)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\site-packages\customtkinter\windows\widgets\utility\utility_functions.py", line 18, in check_kwargs_empty
+    raise ValueError(f"{list(kwargs_dict.keys())} are not supported arguments. Look at the documentation for supported arguments.")
+ValueError: ['progress_color'] are not supported arguments. Look at the documentation for supported arguments.
+2026-08-07 20:27:20,509 - GenAIPromptIntelligence - INFO - Changing appearance mode to: Light
+2026-08-07 20:27:37,315 - GenAIPromptIntelligence - INFO - Changing appearance mode to: Dark
+2026-08-07 20:31:00,721 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-07 20:31:00,721 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-07 20:31:00,721 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-07 20:31:00,751 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-07 20:31:00,941 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-07 20:31:02,362 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 404 (15%)
+2026-08-07 20:34:41,323 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-07 20:34:41,323 - GenAIPromptIntelligence - INFO - Initializing Generative AI Prompt Intelligence & Analytics System...
+2026-08-07 20:34:41,323 - GenAIPromptIntelligence - INFO - ------------------------------------------------------------------
+2026-08-07 20:34:41,324 - GenAIPromptIntelligence - INFO - Visual assets directory checked and validated.
+2026-08-07 20:34:41,412 - GenAIPromptIntelligence - INFO - Initializing offline data mining pipeline...
+2026-08-07 20:34:42,602 - GenAIPromptIntelligence - INFO - Filtered 62 non-English records out of 404 (15%)

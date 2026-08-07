@@ -263,6 +263,9 @@ class GenAIApp(ctk.CTk):
         elif page_key == "battle":
             from gui.pages.model_battle_page import ModelBattlePage
             return ModelBattlePage
+        elif page_key == "suitability":
+            from gui.pages.tool_suitability_page import ToolSuitabilityPage
+            return ToolSuitabilityPage
         elif page_key == "visualization":
             from gui.pages.visualization_center_page import VisualizationCenterPage
             return VisualizationCenterPage
@@ -287,12 +290,9 @@ class GenAIApp(ctk.CTk):
             "keyword": ("Text Mining", "Keyword Intelligence"),
             "ngram": ("Text Mining", "N-Gram Analysis"),
             "topic": ("Text Mining", "Topic Intelligence"),
-            "clustering": ("Machine Learning", "Prompt Clustering"),
-            "classification": ("Machine Learning", "Prompt Classification"),
-            "similarity": ("Machine Learning", "Similarity Analysis"),
-            "association": ("Machine Learning", "Association Rules"),
             "sentiment": ("Insights", "Sentiment Analysis"),
             "battle": ("Insights", "Model Battle"),
+            "suitability": ("Insights", "Tool Suitability"),
             "visualization": ("Insights", "Visualization Center"),
             "reports": ("System", "Reports & Summary"),
             "settings": ("System", "Settings"),

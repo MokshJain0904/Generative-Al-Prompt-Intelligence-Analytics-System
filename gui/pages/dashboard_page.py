@@ -336,6 +336,12 @@ class DashboardPage(ctk.CTkScrollableFrame):
             battle_res = analyze_model_battles(df_cl)
             self.state.cache["battle"] = battle_res
             
+            # 10. Tool Suitability
+            from core.tool_suitability import analyze_tool_suitability
+            self.after(0, lambda: self.loading.set_message("Computing Tool Suitability recommendations..."))
+            suit_res = analyze_tool_suitability(df_cl, df_rec)
+            self.state.cache["suitability"] = suit_res
+            
             # Finish up
             logger.info("Comprehensive analytical pre-computation completed successfully.")
             self.after(0, lambda: self.app.topbar.set_status(False, "Ready"))

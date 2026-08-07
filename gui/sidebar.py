@@ -99,19 +99,11 @@ class Sidebar(ctk.CTkFrame):
                 ]
             },
             {
-                "title": "Machine Learning",
-                "pages": [
-                    {"key": "clustering", "label": "Prompt Clustering", "icon": "clustering"},
-                    {"key": "classification", "label": "Prompt Classification", "icon": "classification"},
-                    {"key": "similarity", "label": "Similarity Analysis", "icon": "similarity"},
-                    {"key": "association", "label": "Association Rules", "icon": "association"}
-                ]
-            },
-            {
                 "title": "Insights",
                 "pages": [
                     {"key": "sentiment", "label": "Sentiment Analysis", "icon": "sentiment"},
                     {"key": "battle", "label": "Model Battle", "icon": "battle"},
+                    {"key": "suitability", "label": "Tool Suitability", "icon": "suitability"},
                     {"key": "visualization", "label": "Visualization Center", "icon": "visualization"}
                 ]
             },
