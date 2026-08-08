@@ -107,6 +107,9 @@ class ModelBattlePage(ctk.CTkFrame):
         if "battle" not in self.state.cache:
             res = analyze_model_battles(df_cl)
             self.state.cache["battle"] = res
+            self.state.model_battle_results = res
+        else:
+            self.state.model_battle_results = self.state.cache["battle"]
             
         self.load_results()
         

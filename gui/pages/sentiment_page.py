@@ -33,12 +33,26 @@ class SentimentPage(ctk.CTkScrollableFrame):
         # Title
         self.lbl_title = ctk.CTkLabel(
             master=self,
-            text="User Review Sentiment Intelligence",
+            text="User Satisfaction & Sentiment Intelligence (NLTK VADER)",
             font=FONTS["title"],
             text_color=COLORS["text_primary"],
             anchor="w"
         )
-        self.lbl_title.pack(anchor="nw", padx=10, pady=(0, 15))
+        self.lbl_title.pack(anchor="nw", padx=10, pady=(0, 10))
+
+        # Plain-English Explanation Card
+        self.explanation_card = ctk.CTkFrame(self, fg_color=COLORS["card"], corner_radius=SHAPES["card_radius"])
+        self.explanation_card.pack(fill="x", padx=10, pady=(0, 15))
+        
+        self.lbl_exp = ctk.CTkLabel(
+            self.explanation_card,
+            text="💡 Plain-English Concept: Sentiment Analysis reads community reviews and feedback comments, scoring them as Positive, Neutral, or Negative to quantify overall user satisfaction per LLM model.",
+            font=FONTS["body"],
+            text_color=COLORS["text_primary"],
+            justify="left",
+            wraplength=1000
+        )
+        self.lbl_exp.pack(padx=15, pady=12, anchor="w")
         
         # Containers
         self.main_container = ctk.CTkFrame(self, fg_color="transparent")

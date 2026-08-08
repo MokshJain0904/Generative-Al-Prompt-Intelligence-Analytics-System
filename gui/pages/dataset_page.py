@@ -22,23 +22,33 @@ class DatasetPage(ctk.CTkFrame):
         self.app = app_controller
         self.state = AppState()
         
-        # Grid layout
-        self.grid_columnconfigure(0, weight=1)
-        self.grid_rowconfigure(2, weight=1) # Table area takes rest
-        
         # Title
         self.lbl_title = ctk.CTkLabel(
             master=self,
-            text="Dataset Overview",
+            text="Dataset Overview & Custom Upload",
             font=FONTS["title"],
             text_color=COLORS["text_primary"],
             anchor="w"
         )
-        self.lbl_title.grid(row=0, column=0, padx=10, pady=(0, 15), sticky="w")
+        self.lbl_title.grid(row=0, column=0, padx=10, pady=(0, 10), sticky="w")
+        
+        # Dataset Upload Schema Guidance Banner
+        self.banner_schema = ctk.CTkFrame(self, fg_color=COLORS["card"], corner_radius=SHAPES["card_radius"], border_width=1, border_color=COLORS["border"][1])
+        self.banner_schema.grid(row=1, column=0, sticky="ew", padx=10, pady=(0, 12))
+        
+        lbl_schema_text = ctk.CTkLabel(
+            self.banner_schema,
+            text="💡 Custom Dataset Guidelines: Upload CSV, TXT, or JSON. Supported fields: Prompt (query text), Response (LLM output), Winner (ChatGPT/Claude/Gemini/Llama/Tie), Review (feedback), and Type (comparison/review). Click '📁 Upload Custom Dataset' below.",
+            font=FONTS["caption"],
+            text_color=COLORS["secondary"],
+            anchor="w",
+            justify="left"
+        )
+        lbl_schema_text.pack(anchor="w", padx=15, pady=8)
         
         # 1. Filter Control Panel
         self.filter_panel = ctk.CTkFrame(self, fg_color=COLORS["card"], corner_radius=SHAPES["card_radius"])
-        self.filter_panel.grid(row=1, column=0, sticky="ew", padx=10, pady=(0, 15))
+        self.filter_panel.grid(row=2, column=0, sticky="ew", padx=10, pady=(0, 12))
         
         # Search Box
         self.lbl_search = ctk.CTkLabel(self.filter_panel, text="Search Prompt:", font=FONTS["caption_bold"], text_color=COLORS["text_secondary"])
@@ -101,40 +111,44 @@ class DatasetPage(ctk.CTkFrame):
         )
         self.btn_reset.pack(side="right", padx=15, pady=12)
         
+        # Grid layout configuration
+        self.grid_columnconfigure(0, weight=1)
+        self.grid_rowconfigure(3, weight=1) # Table area expands
+        
         # 2. Main Paginated Grid Table
         self.table = TableFrame(
             master=self,
             headers=["ID", "Type", "Prompt / Review", "Response", "Winner"],
             rows_per_page=15
         )
-        self.table.grid(row=2, column=0, sticky="nsew", padx=10, pady=(0, 15))
+        self.table.grid(row=3, column=0, sticky="nsew", padx=10, pady=(0, 15))
         
         # 3. Actions Row
         self.actions_container = ctk.CTkFrame(self, fg_color="transparent")
-        self.actions_container.grid(row=3, column=0, sticky="ew", padx=10)
+        self.actions_container.grid(row=4, column=0, sticky="ew", padx=10)
         
         self.btn_export = ctk.CTkButton(
             master=self.actions_container,
             text="Export Filtered CSV",
             font=FONTS["caption_bold"],
-            fg_color=COLORS["primary"],
+            fg_color=COLORS["card"],
+            text_color=COLORS["text_primary"],
             hover_color=COLORS["hover"],
             corner_radius=SHAPES["button_radius"],
             command=self.export_csv
         )
         self.btn_export.pack(side="right", padx=(5, 0))
-        
-        self.btn_restore = ctk.CTkButton(
+
+        self.btn_upload = ctk.CTkButton(
             master=self.actions_container,
-            text="🔄 Restore Original Dataset",
+            text="📁 Upload Custom Dataset",
             font=FONTS["caption_bold"],
-            fg_color=COLORS["card"],
-            text_color=COLORS["text_primary"],
+            fg_color=COLORS["accent"],
             hover_color=COLORS["hover"],
             corner_radius=SHAPES["button_radius"],
-            command=self.restore_original_dataset
+            command=self.upload_custom_dataset
         )
-        self.btn_restore.pack(side="right", padx=(5, 5))
+        self.btn_upload.pack(side="right", padx=(0, 5))
         
         self.lbl_records_found = ctk.CTkLabel(
             master=self.actions_container,
@@ -145,6 +159,53 @@ class DatasetPage(ctk.CTkFrame):
         self.lbl_records_found.pack(side="left")
         
         self.filtered_df = pd.DataFrame()
+        
+    def upload_custom_dataset(self):
+        """Opens file dialog for user to upload a custom CSV, JSON, or TXT dataset."""
+        from tkinter import filedialog, messagebox
+        from core.data_parser import parse_custom_dataset
+        from core.preprocessing import preprocess_dataframe
+        
+        file_path = filedialog.askopenfilename(
+            title="Select Custom Dataset File",
+            filetypes=[
+                ("All Supported Files", "*.csv *.txt *.json"),
+                ("CSV Files (*.csv)", "*.csv"),
+                ("Text Files (*.txt)", "*.txt"),
+                ("JSON Files (*.json)", "*.json")
+            ]
+        )
+        
+        if not file_path:
+            return
+            
+        try:
+            filename = os.path.basename(file_path)
+            self.app.update_status(f"Parsing uploaded file '{filename}'...")
+            
+            df = parse_custom_dataset(file_path)
+            if df.empty:
+                messagebox.showwarning("Empty Dataset", "The uploaded file contained no valid data records.")
+                return
+                
+            df_comp = df[df["Type"] == "comparison"]
+            df_clean = preprocess_dataframe(df_comp) if not df_comp.empty else pd.DataFrame()
+            
+            self.state.df_records = df
+            self.state.df_clean = df_clean
+            self.state.clear_cache()
+            
+            msg = f"✔ Successfully loaded custom dataset '{filename}' ({len(df)} total records)."
+            self.app.update_status(msg)
+            logger.info(msg)
+            messagebox.showinfo("Dataset Uploaded", f"Successfully loaded '{filename}' with {len(df)} records!\n\nAll analytics, charts, and model battles are now updated.")
+            
+            self.apply_filters()
+        except Exception as e:
+            err_msg = f"Failed to parse uploaded dataset: {e}"
+            logger.error(err_msg, exc_info=True)
+            messagebox.showerror("Upload Error", err_msg)
+            self.app.update_status("Error loading custom dataset.")
         
     def on_visible(self):
         """Refreshes active records."""
@@ -232,29 +293,3 @@ class DatasetPage(ctk.CTkFrame):
         self.filtered_df.to_csv(export_path, index=True)
         self.app.update_status(f"Exported filtered rows to: {os.path.basename(export_path)}")
         logger.info(f"Filtered dataset CSV exported to: {export_path}")
-        
-    def restore_original_dataset(self):
-        """Restores the original benchmark dataset and refreshes state."""
-        try:
-            self.app.update_status("Restoring original benchmark dataset...")
-            from scripts.convert_lmsys_dataset import run_conversion
-            from core.data_parser import parse_dataset
-            from core.preprocessing import filter_english_records, preprocess_dataframe
-            
-            run_conversion()
-            dataset_path = os.path.join(
-                os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
-                "data", "dataset.txt"
-            )
-            df = parse_dataset(dataset_path)
-            df = filter_english_records(df)
-            self.state.df_records = df
-            df_comp = df[df["Type"] == "comparison"].reset_index(drop=True)
-            self.state.df_clean = preprocess_dataframe(df_comp, "Prompt") if not df_comp.empty else pd.DataFrame()
-            self.state.clear_cache()
-            self.apply_filters()
-            self.app.update_status(f"Restored original benchmark dataset ({len(df)} records loaded)")
-            logger.info(f"Successfully restored original benchmark dataset with {len(df)} records.")
-        except Exception as e:
-            logger.error(f"Failed to restore original dataset: {e}", exc_info=True)
-            self.app.update_status(f"Failed to restore dataset: {e}")

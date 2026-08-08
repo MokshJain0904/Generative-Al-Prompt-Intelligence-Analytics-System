@@ -34,16 +34,30 @@ class ClassificationPage(ctk.CTkScrollableFrame):
         # Title
         self.lbl_title = ctk.CTkLabel(
             master=self,
-            text="Prompt Classification Benchmarking",
+            text="Predictive Winner Engine (Naive Bayes & Random Forest)",
             font=FONTS["title"],
             text_color=COLORS["text_primary"],
             anchor="w"
         )
-        self.lbl_title.grid(row=0, column=0, padx=10, pady=(0, 15), sticky="w")
+        self.lbl_title.grid(row=0, column=0, padx=10, pady=(0, 10), sticky="w")
+
+        # Plain-English Explanation Card
+        self.explanation_card = ctk.CTkFrame(self, fg_color=COLORS["card"], corner_radius=SHAPES["card_radius"])
+        self.explanation_card.grid(row=1, column=0, sticky="ew", padx=10, pady=(0, 15))
+        
+        self.lbl_exp = ctk.CTkLabel(
+            self.explanation_card,
+            text="💡 Plain-English Concept: Supervised machine learning algorithms (Naive Bayes and Random Forest) train on past prompt comparisons to automatically predict which LLM (ChatGPT, Claude, Gemini, or Llama) is most likely to win for any new user prompt.",
+            font=FONTS["body"],
+            text_color=COLORS["text_primary"],
+            justify="left",
+            wraplength=1000
+        )
+        self.lbl_exp.pack(padx=15, pady=12, anchor="w")
         
         # 1. Selection Controls Frame
         self.controls_panel = ctk.CTkFrame(self, fg_color=COLORS["card"], corner_radius=SHAPES["card_radius"])
-        self.controls_panel.grid(row=1, column=0, sticky="ew", padx=10, pady=(0, 15))
+        self.controls_panel.grid(row=2, column=0, sticky="ew", padx=10, pady=(0, 15))
         
         self.lbl_target = ctk.CTkLabel(
             self.controls_panel, 
@@ -82,7 +96,7 @@ class ClassificationPage(ctk.CTkScrollableFrame):
             segmented_button_selected_color=COLORS["primary"],
             segmented_button_selected_hover_color=COLORS["hover"]
         )
-        self.tabs_container.grid(row=2, column=0, sticky="nsew", padx=10, pady=(0, 15))
+        self.tabs_container.grid(row=3, column=0, sticky="nsew", padx=10, pady=(0, 15))
         
         self.tab_nb = self.tabs_container.add("Naive Bayes Classifier")
         self.tab_rf = self.tabs_container.add("Random Forest Classifier")
@@ -95,7 +109,7 @@ class ClassificationPage(ctk.CTkScrollableFrame):
         
         # 3. Bottom Row: Sample predictions table
         self.bottom_panel = ctk.CTkFrame(self, fg_color="transparent")
-        self.bottom_panel.grid(row=3, column=0, sticky="ew", padx=10)
+        self.bottom_panel.grid(row=4, column=0, sticky="ew", padx=10)
         self.bottom_panel.grid_columnconfigure(0, weight=1)
         
         self.table_samples = TableFrame(
@@ -217,8 +231,8 @@ class ClassificationPage(ctk.CTkScrollableFrame):
     def run_model_train(self):
         """Worker thread."""
         try:
-            df_cl = self.state.get_clean_df()
-            if df_cl is None or df_cl.empty or "clean_text" not in df_cl.columns:
+            df_cl = self.state.df_clean
+            if df_cl is None or df_cl.empty:
                 self.after(0, self.loading.hide)
                 return
                 

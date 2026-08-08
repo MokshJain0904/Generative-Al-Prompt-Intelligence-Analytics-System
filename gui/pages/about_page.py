@@ -44,9 +44,9 @@ class AboutPage(ctk.CTkFrame):
         lbl_desc = ctk.CTkLabel(
             self.info_card,
             text="This desktop application is developed as a B.Tech Data Mining & Business Intelligence (DMBI) microproject. "
-                 "It serves as a comprehensive offline analytics system that processes, structures, and models text prompts, model responses, "
+                 "It serves as a comprehensive offline analytics system that processes, structures, and analyzes text prompts, model responses, "
                  "and user feedback from LLM interaction comparisons.\n\n"
-                 "The entire workspace processes logic 100% offline using traditional statistics, machine learning, and natural language "
+                 "The entire workspace processes logic 100% offline using traditional statistics and natural language "
                  "processing libraries, without calling external web APIs at runtime.",
             font=FONTS["body"],
             text_color=COLORS["text_primary"],
@@ -69,9 +69,7 @@ class AboutPage(ctk.CTkFrame):
             ("Python 3.10+", COLORS["primary"]),
             ("CustomTkinter UI", COLORS["primary"]),
             ("Pandas & NumPy Dataframes", COLORS["primary"]),
-            ("Scikit-Learn ML Engines", COLORS["primary"]),
             ("NLTK NLP Suite", COLORS["primary"]),
-            ("Mlxtend Apriori Rules", COLORS["primary"]),
             ("Matplotlib Charts", COLORS["primary"]),
             ("ReportLab PDF Publisher", COLORS["primary"]),
             ("Pillow Icon Rendering", COLORS["primary"])
@@ -93,8 +91,8 @@ class AboutPage(ctk.CTkFrame):
         steps = [
             ("1. PARSE", "Regex Block Extractor", "Extracts structured prompt comparisons, response sets, winner tags, and user reviews from block-formatted data/dataset.txt files using regular expressions."),
             ("2. CLEAN", "Natural Language Preprocessing", "Transforms raw text payloads into normalized word lists by running lowercasing, punctuation filtering, stopword masking, and WordNet lemmatization."),
-            ("3. MINE", "Feature Weight Discovery", "Builds mathematical representations using TF-IDF vectors, unigram/bigram/trigram vocabularies, and association rules mined with the Apriori frequent itemsets algorithm."),
-            ("4. MODEL", "Semantic Machine Learning", "Runs unsupervised latent themes categorizer (LDA), K-Means spatial coordinate clustering (reduced with PCA), and predictive model classifiers (NB and Random Forest)."),
+            ("3. MINE", "Feature Weight Discovery", "Builds mathematical representations using TF-IDF vectors and unigram/bigram/trigram vocabularies."),
+            ("4. MODEL", "Topic & Sentiment Analytics", "Runs Latent Dirichlet Allocation (LDA) theme discovery and VADER sentiment analysis."),
             ("5. REPORT", "Insights & Exports Output", "Publishes multi-page analytical summaries with ReportLab PDFs, exports relational grids to CSV files, and saves figures to the Visualization Center gallery.")
         ]
         

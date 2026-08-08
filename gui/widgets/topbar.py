@@ -41,20 +41,33 @@ class Topbar(ctk.CTkFrame):
         self.right_container = ctk.CTkFrame(self, fg_color="transparent")
         self.right_container.grid(row=0, column=1, padx=20, sticky="e")
         
-        # 2. Search Box
+        # 2. Upload Custom Dataset Button
+        self.btn_upload_data = ctk.CTkButton(
+            master=self.right_container,
+            text="📁 Upload Custom Dataset",
+            font=FONTS["caption_bold"],
+            height=32,
+            fg_color=COLORS["accent"],
+            hover_color=COLORS["hover"],
+            corner_radius=SHAPES["button_radius"],
+            command=self._on_upload_data_clicked
+        )
+        self.btn_upload_data.pack(side="left", padx=10)
+
+        # 3. Search Box
         self.search_val = ctk.StringVar()
         self.search_entry = ctk.CTkEntry(
             master=self.right_container,
             placeholder_text="Search prompt text...",
             textvariable=self.search_val,
-            width=220,
+            width=200,
             height=32,
             corner_radius=SHAPES["button_radius"],
             fg_color=COLORS["bg"],
             border_color=COLORS["border"],
             text_color=COLORS["text_primary"]
         )
-        self.search_entry.pack(side="left", padx=10)
+        self.search_entry.pack(side="left", padx=5)
         self.search_entry.bind("<Return>", self._on_search_entered)
         
         # 3. Status Dot Indicator
@@ -111,6 +124,14 @@ class Topbar(ctk.CTkFrame):
             self.status_dot.configure(text_color=COLORS["secondary"]) # Green ready
             self.lbl_status_text.configure(text=text or "Ready")
             
+    def _on_upload_data_clicked(self):
+        """Navigates to Dataset page and triggers the upload file dialog."""
+        app_win = self.winfo_toplevel()
+        if hasattr(app_win, "show_page"):
+            app_win.show_page("dataset")
+            if "dataset" in app_win.pages and hasattr(app_win.pages["dataset"], "upload_custom_dataset"):
+                app_win.pages["dataset"].upload_custom_dataset()
+
     def _on_search_entered(self, event):
         """Triggers the search callback when the user hits Enter."""
         query = self.search_val.get()

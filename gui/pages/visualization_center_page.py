@@ -47,7 +47,7 @@ class VisualizationCenterPage(ctk.CTkFrame):
         
         self.source_filter = ctk.CTkOptionMenu(
             self.filter_panel,
-            values=["All Modules", "Keywords", "N-Grams", "Topics", "Clustering", "Classification", "Similarity", "Sentiment", "Model Battle"],
+            values=["All Modules", "Keywords", "N-Grams", "Topics", "Sentiment", "Model Battle"],
             command=self._on_filter_changed,
             corner_radius=SHAPES["button_radius"],
             fg_color=COLORS["primary"],
@@ -93,14 +93,6 @@ class VisualizationCenterPage(ctk.CTkFrame):
             {"name": "N-Gram Distribution", "file": "N-Grams_chart.png", "page": "ngram", "source": "N-Grams", "type": "Bar Chart", "desc": "Top horizontal frequency distributions (Unigrams/Bigrams/Trigrams)."},
             {"name": "N-Gram Comparison", "file": "N-Grams_compare_chart.png", "page": "ngram", "source": "N-Grams", "type": "Bar Chart", "desc": "Comparative grouped bar chart: Prompts vs Reviews."},
             {"name": "Topic Popularity", "file": "Topics_chart.png", "page": "topic", "source": "Topics", "type": "Bar Chart", "desc": "Dominant LDA topic sizes mapped across prompts."},
-            {"name": "2D Cluster Scatter", "file": "Clustering_chart.png", "page": "clustering", "source": "Clustering", "type": "Scatter Plot", "desc": "PCA-reduced coordinate scatter mapping cluster groups."},
-            {"name": "Optimal K Elbow", "file": "Clustering_elbow_chart.png", "page": "clustering", "source": "Clustering", "type": "Scatter Plot", "desc": "Elbow method WCSS line showing clustering inflections."},
-            {"name": "Confusion Heatmap (MNB)", "file": "Classification_MNB_chart.png", "page": "classification", "source": "Classification", "type": "Heatmap", "desc": "Multinomial Naive Bayes prediction mapping targets."},
-            {"name": "Confusion Heatmap (RF)", "file": "Classification_RF_chart.png", "page": "classification", "source": "Classification", "type": "Heatmap", "desc": "Random Forest prediction mapping accuracy outputs."},
-            {"name": "Feature Importances", "file": "Classification_Feat_chart.png", "page": "classification", "source": "Classification", "type": "Bar Chart", "desc": "Relative word Gini importance computed in RF model."},
-            {"name": "Classifier Benchmarks", "file": "Classification_Comp_chart.png", "page": "classification", "source": "Classification", "type": "Bar Chart", "desc": "Side-by-side performance benchmarks (MNB vs RF)."},
-            {"name": "Similarity Matrix Heatmap", "file": "Similarity_chart.png", "page": "similarity", "source": "Similarity", "type": "Heatmap", "desc": "Vivid cosine similarity grid of first 40 prompt pairs."},
-            {"name": "Word Association Bubble", "file": "Association_chart.png", "page": "association", "source": "Association", "type": "Scatter Plot", "desc": "Support vs. Confidence rules (diameter = rule lift value)."},
             {"name": "Review Sentiment Donut", "file": "Sentiment_chart.png", "page": "sentiment", "source": "Sentiment", "type": "Pie/Donut Chart", "desc": "VADER positive, neutral, and negative segments breakdown."},
             {"name": "Sentiment by Model Mention", "file": "Sentiment_Model_chart.png", "page": "sentiment", "source": "Sentiment", "type": "Bar Chart", "desc": "Review compound counts grouped by model name mentions."},
             {"name": "Overall Battle wins", "file": "Model Battle_chart.png", "page": "battle", "source": "Model Battle", "type": "Bar Chart", "desc": "Total winning frequencies aggregated in comparison polls."},

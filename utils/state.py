@@ -30,6 +30,7 @@ class AppState:
         # Topic Modeling (LDA)
         self.lda_model = None
         self.topic_assignments = None
+        self.topic_results = None
         
         # Clustering
         self.kmeans_model = None
@@ -38,6 +39,9 @@ class AppState:
         # Classification
         self.classifier_models = {}
         self.classifier_metrics = {}
+        
+        # Model Battle
+        self.model_battle_results = None
         
         # Similarity
         self.similarity_matrix = None
@@ -65,37 +69,6 @@ class AppState:
     def clear_cache(self):
         """Clears all cached model evaluations and computations."""
         self.cache.clear()
-
-    def get_clean_df(self):
-        """
-        Returns preprocessed DataFrame. If df_clean is missing or empty,
-        dynamically builds it from df_records so all analytics pages work.
-        """
-        if self.df_clean is not None and not self.df_clean.empty and "clean_text" in self.df_clean.columns:
-            return self.df_clean
-            
-        if self.df_records is not None and not self.df_records.empty:
-            import pandas as pd
-            from core.preprocessing import preprocess_dataframe
-            
-            df_rec = self.df_records.copy().reset_index(drop=True)
-            df_comp = df_rec[df_rec["Type"] == "comparison"].reset_index(drop=True)
-            
-            if not df_comp.empty and df_comp["Prompt"].astype(str).str.strip().str.len().sum() > 0:
-                self.df_clean = preprocess_dataframe(df_comp, "Prompt")
-            else:
-                df_all = df_rec.copy()
-                df_all["combined_text"] = df_all["Prompt"].astype(str).fillna("") + " " + df_all["Review"].astype(str).fillna("")
-                df_all["combined_text"] = df_all["combined_text"].str.strip()
-                df_all = df_all[df_all["combined_text"].str.len() > 0].reset_index(drop=True)
-                if not df_all.empty:
-                    self.df_clean = preprocess_dataframe(df_all, "combined_text")
-                else:
-                    self.df_clean = pd.DataFrame()
-            return self.df_clean
-            
-        import pandas as pd
-        return pd.DataFrame()
         
     def reset(self):
         """Resets the state back to defaults."""

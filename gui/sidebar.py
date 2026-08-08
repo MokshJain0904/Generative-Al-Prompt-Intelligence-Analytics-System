@@ -86,7 +86,8 @@ class Sidebar(ctk.CTkFrame):
                 "title": "Overview",
                 "pages": [
                     {"key": "dashboard", "label": "Dashboard", "icon": "dashboard"},
-                    {"key": "dataset", "label": "Dataset Overview", "icon": "dataset"}
+                    {"key": "dataset", "label": "Dataset Overview", "icon": "dataset"},
+                    {"key": "prompt_board", "label": "Prompt Nav Board", "icon": "board"}
                 ]
             },
             {
@@ -95,22 +96,20 @@ class Sidebar(ctk.CTkFrame):
                     {"key": "preprocessing", "label": "Text Preprocessing", "icon": "preprocessing"},
                     {"key": "keyword", "label": "Keyword Intelligence", "icon": "keyword"},
                     {"key": "ngram", "label": "N-Gram Analysis", "icon": "ngram"},
-                    {"key": "topic", "label": "Topic Intelligence", "icon": "topic"}
+                    {"key": "topic", "label": "Theme Classifier (LDA)", "icon": "topic"}
                 ]
             },
             {
                 "title": "Insights",
                 "pages": [
-                    {"key": "sentiment", "label": "Sentiment Analysis", "icon": "sentiment"},
-                    {"key": "battle", "label": "Model Battle", "icon": "battle"},
-                    {"key": "suitability", "label": "Tool Suitability", "icon": "suitability"},
+                    {"key": "sentiment", "label": "User Sentiment", "icon": "sentiment"},
+                    {"key": "battle", "label": "Model Battle Arena", "icon": "battle"},
                     {"key": "visualization", "label": "Visualization Center", "icon": "visualization"}
                 ]
             },
             {
                 "title": "System",
                 "pages": [
-                    {"key": "reports", "label": "Reports & Summary", "icon": "reports"},
                     {"key": "settings", "label": "Settings", "icon": "settings"},
                     {"key": "about", "label": "About Project", "icon": "about"}
                 ]

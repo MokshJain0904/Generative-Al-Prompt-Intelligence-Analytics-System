@@ -100,19 +100,13 @@ class GenAIApp(ctk.CTk):
             self.update_splash_status("Loading data/dataset.txt...", 0.6)
             dataset_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "dataset.txt")
             
-            if not os.path.exists(dataset_path) or os.path.getsize(dataset_path) == 0:
-                # Critical check: if missing or empty, run converter to build it!
-                logger.warning(f"dataset.txt not found or empty at {dataset_path}. Re-running generator...")
+            if not os.path.exists(dataset_path):
+                # Critical check: if missing, run converter to build it!
+                logger.warning(f"dataset.txt not found at {dataset_path}. Re-running generator...")
                 from scripts.convert_lmsys_dataset import run_conversion
                 run_conversion()
                 
             df = parse_dataset(dataset_path)
-            if df.empty:
-                logger.warning("Parsed dataset was empty. Forcing conversion...")
-                from scripts.convert_lmsys_dataset import run_conversion
-                run_conversion()
-                df = parse_dataset(dataset_path)
-                
             from core.preprocessing import filter_english_records
             df = filter_english_records(df)
             self.app_state.df_records = df
@@ -136,9 +130,48 @@ class GenAIApp(ctk.CTk):
             self.update_splash_status(f"Error loading: {e}\nEnsure data/dataset.txt is formatted.", 0.0)
             
     def update_splash_status(self, text, progress):
-        """Thread-safe updates to splash texts."""
-        self.after(0, lambda: self.lbl_splash_status.configure(text=text))
-        self.after(0, lambda: self.splash_progress.set(progress))
+        """Thread-safe updates to splash texts during initial startup."""
+        if hasattr(self, "lbl_splash_status") and self.lbl_splash_status.winfo_exists():
+            self.after(0, lambda: self.lbl_splash_status.configure(text=text))
+        if hasattr(self, "splash_progress") and self.splash_progress.winfo_exists():
+            self.after(0, lambda: self.splash_progress.set(progress))
+            
+    def reload_dataset_pipeline(self):
+        """Reloads and pre-processes dataset.txt after live web data scraping or dataset updates."""
+        logger.info("Reloading data mining pipeline with new dataset...")
+        try:
+            dataset_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "dataset.txt")
+            if not os.path.exists(dataset_path):
+                from scripts.convert_lmsys_dataset import run_conversion
+                run_conversion()
+                
+            df = parse_dataset(dataset_path)
+            from core.preprocessing import filter_english_records
+            df = filter_english_records(df)
+            self.app_state.df_records = df
+            
+            df_comp = df[df["Type"] == "comparison"].copy().reset_index(drop=True)
+            if not df_comp.empty:
+                df_comp_clean = preprocess_dataframe(df_comp, "Prompt")
+                self.app_state.df_clean = df_comp_clean
+            else:
+                self.app_state.df_clean = df_comp
+
+            # Clear cached page views so they re-render with new data
+            self.pages.clear()
+            
+            # Destroy current children in content_area
+            if hasattr(self, "content_area") and self.content_area.winfo_exists():
+                for child in self.content_area.winfo_children():
+                    child.destroy()
+            
+            total_records = len(df)
+            self.after(0, lambda: self.update_status(f"Live dataset updated ({total_records} records)!"))
+            self.after(0, lambda: self.show_page(self.current_page_key or "dashboard"))
+            
+        except Exception as e:
+            logger.error(f"Error reloading pipeline: {e}", exc_info=True)
+            self.after(0, lambda: self.update_status(f"Reload error: {e}"))
         
     def build_main_gui(self):
         """Builds sidebar, topbar, statusbar and mounts content frames."""
@@ -239,6 +272,9 @@ class GenAIApp(ctk.CTk):
         elif page_key == "dataset":
             from gui.pages.dataset_page import DatasetPage
             return DatasetPage
+        elif page_key == "prompt_board":
+            from gui.pages.prompt_board_page import PromptBoardPage
+            return PromptBoardPage
         elif page_key == "preprocessing":
             from gui.pages.preprocessing_page import PreprocessingPage
             return PreprocessingPage
@@ -251,33 +287,15 @@ class GenAIApp(ctk.CTk):
         elif page_key == "topic":
             from gui.pages.topic_page import TopicPage
             return TopicPage
-        elif page_key == "clustering":
-            from gui.pages.clustering_page import ClusteringPage
-            return ClusteringPage
-        elif page_key == "classification":
-            from gui.pages.classification_page import ClassificationPage
-            return ClassificationPage
-        elif page_key == "similarity":
-            from gui.pages.similarity_page import SimilarityPage
-            return SimilarityPage
-        elif page_key == "association":
-            from gui.pages.association_page import AssociationPage
-            return AssociationPage
         elif page_key == "sentiment":
             from gui.pages.sentiment_page import SentimentPage
             return SentimentPage
         elif page_key == "battle":
             from gui.pages.model_battle_page import ModelBattlePage
             return ModelBattlePage
-        elif page_key == "suitability":
-            from gui.pages.tool_suitability_page import ToolSuitabilityPage
-            return ToolSuitabilityPage
         elif page_key == "visualization":
             from gui.pages.visualization_center_page import VisualizationCenterPage
             return VisualizationCenterPage
-        elif page_key == "reports":
-            from gui.pages.reports_page import ReportsPage
-            return ReportsPage
         elif page_key == "settings":
             from gui.pages.settings_page import SettingsPage
             return SettingsPage
@@ -292,15 +310,14 @@ class GenAIApp(ctk.CTk):
         mappings = {
             "dashboard": ("Overview", "Dashboard"),
             "dataset": ("Overview", "Dataset Overview"),
+            "prompt_board": ("Overview", "Prompt Navigation Board"),
             "preprocessing": ("Text Mining", "Preprocessing"),
             "keyword": ("Text Mining", "Keyword Intelligence"),
             "ngram": ("Text Mining", "N-Gram Analysis"),
             "topic": ("Text Mining", "Topic Intelligence"),
             "sentiment": ("Insights", "Sentiment Analysis"),
             "battle": ("Insights", "Model Battle"),
-            "suitability": ("Insights", "Tool Suitability"),
             "visualization": ("Insights", "Visualization Center"),
-            "reports": ("System", "Reports & Summary"),
             "settings": ("System", "Settings"),
             "about": ("System", "About Project")
         }

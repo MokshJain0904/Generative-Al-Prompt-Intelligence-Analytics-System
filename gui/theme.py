@@ -11,6 +11,7 @@ COLORS = {
     "card": ("#FFFFFF", "#262832"),
     "primary": ("#5B4FE0", "#6C5CE7"),
     "secondary": ("#00C2A8", "#00C2A8"),
+    "accent": ("#00C2A8", "#00C2A8"),
     "warning": ("#FF6B6B", "#FF6B6B"),
     "text_primary": ("#1E1F26", "#F5F6FA"),
     "text_secondary": ("#6B7280", "#9298A9"),

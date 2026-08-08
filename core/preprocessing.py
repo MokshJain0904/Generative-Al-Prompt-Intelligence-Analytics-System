@@ -159,31 +159,31 @@ except ImportError:
 def detect_language(text: str) -> str:
     """
     Detects the language of a string.
-    Uses langdetect if available with ASCII/code safeguards, otherwise falls back to a custom heuristic.
+    Uses langdetect if available, otherwise falls back to a custom heuristic.
     """
     if not isinstance(text, str) or not text.strip():
-        return "en"
+        return "unknown"
         
+    if _use_langdetect:
+        try:
+            return langdetect.detect(text)
+        except Exception:
+            return "unknown"
+            
+    # Heuristic fallback (note: langdetect was not installed, so using heuristic fallback)
+    # Check ASCII alphabetic ratio
     alpha_chars = [c for c in text if c.isalpha()]
     if alpha_chars:
         ascii_alpha = [c for c in alpha_chars if c in string.ascii_letters]
         non_ascii_ratio = (len(alpha_chars) - len(ascii_alpha)) / len(alpha_chars)
-        # Standard English and programming code are predominantly ASCII
-        if non_ascii_ratio < 0.1:
-            return "en"
+        if non_ascii_ratio > 0.15:
+            return "non-en"
             
-    if _use_langdetect:
-        try:
-            detected = langdetect.detect(text)
-            return detected
-        except Exception:
-            return "en"
-            
-    # Heuristic fallback
+    # Check foreign stopword token count
     tokens = text.lower().split()
     target_set = {"de","la","el","que","en","los","las", "und","der","die","het","een"}
     occurrences = sum(1 for t in tokens if t in target_set)
-    if occurrences >= 4:
+    if occurrences >= 3:
         return "non-en"
         
     return "en"
@@ -213,14 +213,8 @@ def filter_english_records(df: pd.DataFrame) -> pd.DataFrame:
         lang = detect_language(text_to_check)
         detected_langs.append(lang)
         
-    mask = [lang in ["en", "unknown"] for lang in detected_langs]
+    mask = [lang == "en" for lang in detected_langs]
     df_filtered = df[mask].copy().reset_index(drop=True)
-    
-    # Safeguard: if language filtering removed all records, retain original df
-    if df_filtered.empty and not df.empty:
-        logger.warning("Language filtering removed all records; falling back to retaining raw records.")
-        df_filtered = df.copy().reset_index(drop=True)
-        
     post_filter_count = len(df_filtered)
     
     dropped_count = pre_filter_count - post_filter_count

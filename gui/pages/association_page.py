@@ -34,16 +34,30 @@ class AssociationPage(ctk.CTkScrollableFrame):
         # Title
         self.lbl_title = ctk.CTkLabel(
             master=self,
-            text="Word Association Rules (Apriori)",
+            text="Smart Word Association Patterns (Apriori Mining)",
             font=FONTS["title"],
             text_color=COLORS["text_primary"],
             anchor="w"
         )
-        self.lbl_title.grid(row=0, column=0, padx=10, pady=(0, 15), sticky="w")
+        self.lbl_title.grid(row=0, column=0, padx=10, pady=(0, 10), sticky="w")
+
+        # Plain-English Explanation Card
+        self.explanation_card = ctk.CTkFrame(self, fg_color=COLORS["card"], corner_radius=SHAPES["card_radius"])
+        self.explanation_card.grid(row=1, column=0, sticky="ew", padx=10, pady=(0, 15))
+        
+        self.lbl_exp = ctk.CTkLabel(
+            self.explanation_card,
+            text="💡 Plain-English Concept: Apriori Association Mining finds words that frequently co-occur in user prompts (e.g. if a prompt mentions 'Python', it has an 80% chance of also mentioning 'function'). This helps optimize prompt suggestions and auto-completion.",
+            font=FONTS["body"],
+            text_color=COLORS["text_primary"],
+            justify="left",
+            wraplength=1000
+        )
+        self.lbl_exp.pack(padx=15, pady=12, anchor="w")
         
         # 1. Slider controls panel
         self.controls_panel = ctk.CTkFrame(self, fg_color=COLORS["card"], corner_radius=SHAPES["card_radius"])
-        self.controls_panel.grid(row=1, column=0, sticky="ew", padx=10, pady=(0, 15))
+        self.controls_panel.grid(row=2, column=0, sticky="ew", padx=10, pady=(0, 15))
         
         # Support Slider
         self.lbl_support = ctk.CTkLabel(
@@ -107,7 +121,7 @@ class AssociationPage(ctk.CTkScrollableFrame):
         
         # 2. Natural Language Takeaways Banner
         self.banner_insight = ctk.CTkFrame(self, fg_color=COLORS["card"], corner_radius=8, border_width=1, border_color=COLORS["primary"][1])
-        self.banner_insight.grid(row=2, column=0, sticky="ew", padx=10, pady=(0, 15))
+        self.banner_insight.grid(row=3, column=0, sticky="ew", padx=10, pady=(0, 15))
         
         self.lbl_banner = ctk.CTkLabel(
             self.banner_insight,
@@ -123,7 +137,7 @@ class AssociationPage(ctk.CTkScrollableFrame):
         # Left side: Support vs Confidence Bubble plot
         # Right side: Frequent Itemsets Table
         self.visuals_container = ctk.CTkFrame(self, fg_color="transparent")
-        self.visuals_container.grid(row=3, column=0, sticky="nsew", padx=10, pady=(0, 15))
+        self.visuals_container.grid(row=4, column=0, sticky="nsew", padx=10, pady=(0, 15))
         self.visuals_container.grid_columnconfigure(0, weight=1)
         self.visuals_container.grid_columnconfigure(1, weight=1)
         self.visuals_container.grid_rowconfigure(0, weight=1)
@@ -140,7 +154,7 @@ class AssociationPage(ctk.CTkScrollableFrame):
         
         # 3. Bottom Row: Full Rules Table
         self.bottom_panel = ctk.CTkFrame(self, fg_color=COLORS["card"], corner_radius=SHAPES["card_radius"])
-        self.bottom_panel.grid(row=4, column=0, sticky="nsew", padx=10)
+        self.bottom_panel.grid(row=5, column=0, sticky="nsew", padx=10)
         self.bottom_panel.grid_columnconfigure(0, weight=1)
         self.bottom_panel.grid_rowconfigure(0, weight=1)
         
@@ -174,8 +188,8 @@ class AssociationPage(ctk.CTkScrollableFrame):
     def run_rules_mining(self):
         """Thread worker."""
         try:
-            df_cl = self.state.get_clean_df()
-            if df_cl is None or df_cl.empty or "lemmatized" not in df_cl.columns:
+            df_cl = self.state.df_clean
+            if df_cl is None or df_cl.empty:
                 self.after(0, self.loading.hide)
                 return
                 

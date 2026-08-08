@@ -1,151 +1,153 @@
 # Generative AI Prompt Intelligence & Analytics System
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![UI CustomTkinter](https://img.shields.io/badge/GUI-CustomTkinter-purple.svg)](https://github.com/TomSchimansky/CustomTkinter)
-[![License MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Status Operational](https://img.shields.io/badge/status-Operational-brightgreen.svg)]()
-
-An offline, high-performance Python desktop analytics application developed as a **B.Tech Data Mining & Business Intelligence (DMBI)** microproject. It parses, cleans, vectorizes, models, and visualizes LLM comparative prompts, model battle arena preferences, and user review sentiment across any arbitrary uploaded dataset.
+An enterprise-grade, high-performance Python desktop analytics application built for **Data Mining & Business Intelligence (DMBI)** applications. It processes, mines, and visualizes LLM comparative prompts, model battle arena leaderboards, and user feedback reviews with plain-English executive summaries and non-technical workflow navigation.
 
 ---
 
-## 📸 Key Capabilities & Highlights
+## 🌟 Key Features & Analytics Modules
 
-- **Universal Multi-Format Ingestion**: Drag-and-drop or upload any **CSV, TSV, JSON, Parquet, or Excel** file. Includes smart column detection that automatically extracts text prompts, responses, model winners, and review comments while filtering out timestamps and numeric IDs.
-- **100% Offline NLP & ML Engine**: Operates completely offline using **NLTK, Scikit-Learn, Pandas, Matplotlib, and MLxtend**.
-- **17 Interactive GUI Analytics Pages**: Dark-mode interface powered by **CustomTkinter** featuring dynamic charts, tables, interactive sliders, loading overlays, and search routing.
-- **Executive PDF & Asset Publishing**: Export high-resolution chart PNGs, wordlist CSVs, and multi-page executive PDF summaries powered by **ReportLab**.
+- **🎯 Executive Intelligence Dashboard**: Displays top-level KPIs, record distributions, model win rates, plain-English AI briefings, and an interactive **3-Step Navigation Guide** for non-technical users.
+- **📁 Custom Dataset Upload Engine**: Upload custom datasets (`.csv`, `.txt`, `.json`) directly through the GUI with automatic schema detection and column normalization.
+- **🔍 Dataset Explorer & Prompt Board**: Search, filter, and inspect raw prompt-response comparisons and user review comments in real time with CSV export capability.
+- **🔤 NLP & Text Preprocessing**: Automated tokenization, lowercase conversion, punctuation removal, customizable stopword filtering, and WordNet lemmatization.
+- **📊 Keyword & N-Gram Intelligence**: Calculates term frequency-inverse document frequency (TF-IDF), unigram/bigram/trigram distribution matrices, and renders Matplotlib WordClouds.
+- **💡 Topic Modeling (LDA)**: Unsupervised theme discovery using Latent Dirichlet Allocation to categorize prompts into semantic topic clusters.
+- **📍 Cluster Analysis (K-Means & PCA)**: Groups prompts by semantic similarity and projects spatial clusters onto a 2D scatter plot using Principal Component Analysis (PCA).
+- **🏆 Model Battle Arena**: Aggregates head-to-head comparison wins between **ChatGPT**, **Claude**, **Gemini**, **Llama**, and **Ties**, rendering overall win distributions and stacked category charts.
+- **🤖 Predictive Winner Classification**: Trains Naive Bayes and Random Forest classifiers on prompt text vectors to predict which LLM is likely to win a given prompt.
+- **🔥 Cosine Similarity & Search**: Calculates semantic similarity matrices to identify duplicate prompts and find related user queries.
+- **🛒 Association Rule Mining (Apriori)**: Discovers frequent word co-occurrence patterns and basket association rules in user prompts.
+- **😊 User Sentiment Analysis**: Performs NLTK VADER polarity scoring on user feedback comments to compute positive, neutral, and negative sentiment distribution metrics.
+- **🎨 Interactive Dark/Light UI**: Built with CustomTkinter and Matplotlib, supporting dynamic themes, responsive navigation, hover data tooltips, and PNG chart auto-captures.
 
 ---
 
-## 🧬 Architectural Architecture & Module Breakdown
+## 📋 Custom Dataset Schema & Requirements
 
-The project follows a clean decoupled architecture separating **pure algorithmic data mining engines (`core/`)**, **state management (`utils/`)**, and **UI design system (`gui/`)**.
+You can upload your own custom database file (`.csv`, `.json`, or `.txt`) by clicking **"📁 Upload Custom Dataset"** in the **Dataset Overview** tab or the top bar.
+
+### Supported File Formats:
+1. **CSV Files (`.csv`)**: Standard tabular data (comma or tab delimited).
+2. **JSON Files (`.json`)**: Array of records/JSON objects.
+3. **TXT Files (`.txt`)**: Text files with block delimiters (`---------------------`).
+
+### Recognized Column / Field Names:
+The system automatically detects and maps column names to standard fields:
+
+| Standard Field | Recognized Variations | Purpose & Used In |
+| :--- | :--- | :--- |
+| **`Prompt`** | `prompt`, `text`, `query`, `input`, `question`, `user_prompt` | Core text for Keywords, N-Grams, LDA Topics, Clustering, & Similarity |
+| **`Response`** | `response`, `answer`, `output`, `llm_response`, `model_response` | Model output text for prompt/response length analysis |
+| **`Winner`** | `winner`, `winning_model`, `model_winner`, `winner_model`, `label` | Winning LLM (`ChatGPT`, `Claude`, `Gemini`, `Llama`, `Tie`) for Model Battle Arena |
+| **`Review`** | `review`, `feedback`, `comment`, `user_feedback`, `sentiment_text` | User feedback text for Sentiment Analysis & Review N-Grams |
+| **`Type`** | `type`, `record_type`, `category`, `kind` | Record classification (`comparison` or `review`) |
+
+*Note: Missing optional columns are automatically populated with clean defaults.*
+
+---
+
+## 🛠️ Project Directory Architecture
 
 ```
-Generative-Al-Prompt-Intelligence-Analytics-System/
-├── main.py                     (App startup entry point & runtime initialization)
-├── requirements.txt            (Third-party package dependencies)
-├── README.md                  (Comprehensive documentation)
+Generative-AI-Prompt-Intelligence/
+├── main.py                     # App startup entry point
+├── requirements.txt            # Python package dependencies
+├── README.md                   # System documentation & usage guide
 ├── data/
-│   ├── dataset.txt            (Default 395-record LMSYS benchmark dataset)
-│   └── lmsys_raw.parquet      (Raw LMSYS Chatbot Arena parquet database)
-├── assets/
-│   ├── logo.png               (Main system brand mark)
-│   └── icons/                 (Programmatic UI flat icons generated via Pillow)
-├── core/                      (Pure Python Data Mining & Machine Learning Engines)
-│   ├── data_parser.py         (Universal CSV/JSON/Parquet dataset parser & smart text column detection)
-│   ├── preprocessing.py      (NLTK NLP pipeline: tokenization, stopword removal, WordNet lemmatization, language filtering)
-│   ├── keyword_engine.py      (TF-IDF term vectorizer, mean/max TF-IDF rankings & frequency analysis)
-│   ├── ngram_engine.py        (Unigram, Bigram, Trigram extraction & Prompts vs. Reviews phrasing comparison)
-│   ├── topic_modeling.py      (Latent Dirichlet Allocation (LDA) unsupervised theme discovery)
-│   ├── clustering_engine.py   (K-Means clustering & 2D PCA spatial dimensionality reduction)
-│   ├── classification_engine.py (Supervised ML classifiers: Naive Bayes, Logistic Regression, Random Forest, SVM)
-│   ├── similarity_engine.py   (Pairwise Cosine Similarity heatmap matrix & duplicate query search)
-│   ├── association_engine.py  (Apriori / FP-Growth market basket word association rule mining)
-│   ├── sentiment_engine.py    (NLTK VADER compound polarity scoring on user comments)
-│   ├── insight_generator.py   (Natural Language Generation executive takeaway summaries)
-│   └── tool_suitability.py    (LLM task fitness scoring for Coding, Reasoning, Content, & Summarization)
-├── gui/                       (CustomTkinter Desktop Application Shell)
-│   ├── app.py                 (Master controller, window router, sidebar navigation & background worker threads)
-│   ├── sidebar.py             (Collapsible side menu with page route callbacks)
-│   ├── theme.py               (Design tokens: HSL color schemes, typography FONTS, SHAPES, & chart palettes)
-│   ├── pages/                 (17 Modular GUI Page Views)
-│   │   ├── dashboard_page.py        (Executive KPIs, Record Distribution bar chart & Win Share pie chart)
-│   │   ├── dataset_page.py          (Dataset inspector, search filters, CSV exporter & Restore Benchmark button)
-│   │   ├── preprocessing_page.py    (Side-by-side prompt cleaning inspector, raw tokens, & frequency table)
-│   │   ├── keyword_page.py          (Corpus Word Cloud, Top 10 TF-IDF bar chart & wordlist CSV exporter)
-│   │   ├── ngram_page.py            (N-Gram frequency sliders & Prompts vs. Reviews phrasing comparison)
-│   │   ├── topic_page.py            (LDA Topic discovery cards, topic distribution pie chart, & document assignment table)
-│   │   ├── clustering_page.py       (K-Means cluster sliders, silhouette score & 2D PCA scatter plot)
-│   │   ├── classification_page.py   (Classifier accuracy/F1 comparison bar charts & confusion matrix visualizer)
-│   │   ├── similarity_page.py       (Cosine similarity heatmap & real-time near-duplicate query search)
-│   │   ├── association_page.py      (Apriori support/confidence sliders & association rule network list)
-│   │   ├── sentiment_page.py        (VADER sentiment polarity pie chart & review comment score inspector)
-│   │   ├── model_battle_page.py     (Head-to-head win counts, stacked category charts & leaderboards)
-│   │   ├── tool_suitability_page.py (Task fitness recommendation cards & model suitability ratings)
-│   │   ├── visualization_center_page.py (High-resolution gallery of all exported analytical plots)
-│   │   ├── reports_page.py          (Custom report builder & PDF publisher via ReportLab)
-│   │   ├── settings_page.py         (Dark/Light theme toggle, stop-words editor & cache clearing)
-│   │   └── about_page.py            (System architecture specifications & technology stack manifest)
-│   └── widgets/               (Reusable CustomTkinter Components)
-│       ├── stat_card.py       (Animated numeric KPI metric card)
-│       ├── chart_frame.py     (Responsive dark-mode Matplotlib FigureCanvas wrapper)
-│       ├── table_frame.py     (Paginated data grid table with Previous/Next controls)
-│       ├── topbar.py          (Breadcrumb header bar, search input, & status indicators)
-│       └── loading_overlay.py (Non-blocking asynchronous spinner overlay)
-├── utils/                     (Shared Utilities & State Registry)
-│   ├── state.py               (Singleton AppState registry storing DataFrames, caches, & preprocessed data)
-│   ├── logger.py              (Dual-output logging to console & output/logs/app.log)
-│   └── icon_generator.py      (Pillow script for generating flat PNG icons)
-├── scripts/
-│   └── convert_lmsys_dataset.py (Parser script converting raw parquet data into dataset.txt)
-└── output/                    (Generated Exports & Runtime Logs)
-    ├── exports/               (Exported PNG charts, CSV tables, and PDF report documents)
-    └── logs/                  (Runtime execution log output)
+│   ├── raw/                    # Raw dataset files
+│   └── dataset.txt             # Default benchmark dataset
+├── core/                       # Pure Python data mining & analytics engines
+│   ├── data_parser.py          # Custom dataset CSV/JSON/TXT parser
+│   ├── preprocessing.py       # Tokenization, Lemmatization, TF-IDF
+│   ├── model_battle.py        # Winner aggregation & head-to-head metrics
+│   ├── topic_model.py         # LDA topic extraction
+│   ├── clustering.py          # K-Means clustering & PCA projection
+│   ├── classification.py      # Naive Bayes & Random Forest classifiers
+│   ├── similarity.py          # Cosine similarity matrix
+│   ├── association_rules.py   # Apriori frequent itemsets & rules
+│   ├── sentiment_analyzer.py  # NLTK VADER sentiment scoring
+│   └── insight_generator.py   # Natural Language Generation (NLG) summaries
+├── gui/                        # CustomTkinter GUI interface & page controllers
+│   ├── app.py                 # Main App window & router shell
+│   ├── sidebar.py             # Collapsible left navigation menu
+│   ├── theme.py               # Dark/Light color tokens & matplotlib styles
+│   ├── pages/                 # Individual analytics view pages
+│   │   ├── dashboard_page.py  # Executive Dashboard & Quick Nav Guide
+│   │   ├── dataset_page.py    # Data Explorer & Custom Dataset Uploader
+│   │   ├── prompt_board_page.py # Interactive Prompt Board
+│   │   ├── preprocessing_page.py # Text Mining & Tokens
+│   │   ├── keyword_page.py    # TF-IDF & WordCloud Visualizer
+│   │   ├── ngram_page.py      # Phrase Frequency Analyzer
+│   │   ├── topic_page.py      # LDA Topic Explorer
+│   │   ├── sentiment_page.py  # Sentiment Polarity Scoring
+│   │   ├── model_battle_page.py # Winner Analytics & Stacked Charts
+│   │   └── visualization_center_page.py # Chart Gallery
+│   └── widgets/               # Reusable CustomTkinter UI widgets
+├── utils/                      # Singleton AppState registry & logger
+└── output/                     # Export directory for PNG charts & app logs
 ```
 
 ---
 
-## ⚡ Quick Start Guide
+## 🚀 Quick Setup & Installation Guide
 
 ### Prerequisites
-- **Python 3.10+** (Tested on Python 3.10, 3.11, 3.12, 3.14)
-- **Git**
+- **Python 3.10+** installed on your system.
+- **Pip** (Python Package Manager).
 
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 ```bash
-git clone https://github.com/MokshJain0904/Generative-Al-Prompt-Intelligence-Analytics-System.git
+git clone https://github.com/YourUsername/Generative-Al-Prompt-Intelligence-Analytics-System.git
 cd Generative-Al-Prompt-Intelligence-Analytics-System
 ```
 
-### 2. Create & Activate Virtual Environment
+### Step 2: Set Up Virtual Environment (Recommended)
 ```bash
-# On Windows (PowerShell):
+# On Windows (PowerShell)
 python -m venv .venv
 .venv\Scripts\activate
 
-# On macOS/Linux:
+# On macOS/Linux
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 3. Install Package Dependencies
+### Step 3: Install Package Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Launch the GUI Application
+### Step 4: Launch the Desktop Application
 ```bash
 python main.py
 ```
 
 ---
 
-## 🔬 Mining & Analytics Workflow
+## 💡 How to Use the Application
 
-```mermaid
-flowchart TD
-    A[Raw Dataset Upload\nCSV / JSON / Parquet / TXT] --> B[Data Parser & Smart Column Detection\ncore/data_parser.py]
-    B --> C[Language Filter & ASCII Verification\ncore/preprocessing.py]
-    C --> D[NLP Preprocessing Pipeline\nTokenize -> Lowercase -> Stopwords -> Lemmatize]
-    D --> E[Singleton State Manager\nutils/state.py - get_clean_df]
-    
-    E --> F1[TF-IDF & Keywords\ncore/keyword_engine.py]
-    E --> F2[N-Gram Frequency Mining\ncore/ngram_engine.py]
-    E --> F3[LDA Topic Discovery\ncore/topic_modeling.py]
-    E --> F4[K-Means & 2D PCA Scatter\ncore/clustering_engine.py]
-    E --> F5[Supervised Classifiers\ncore/classification_engine.py]
-    E --> F6[Cosine Similarity Matrix\ncore/similarity_engine.py]
-    E --> F7[Apriori Association Rules\ncore/association_engine.py]
-    E --> F8[VADER Sentiment Analysis\ncore/sentiment_engine.py]
-
-    F1 & F2 & F3 & F4 & F5 & F6 & F7 & F8 --> G[CustomTkinter Interactive GUI\ngui/pages/]
-    G --> H[PDF Reports & PNG Asset Exports\noutput/exports/]
-```
+1. **Executive Dashboard**: Review top-level metrics and use the **3-Step Navigation Guide** to jump directly to any analysis module.
+2. **Upload Custom Dataset**: Go to **Dataset Overview** and click **"📁 Upload Custom Dataset"** to load your own CSV/TXT/JSON dataset.
+3. **Explore Text Mining**:
+   - View TF-IDF keyword weights and generated WordClouds in **Keyword Intelligence**.
+   - Analyze unigrams, bigrams, and trigrams in **N-Gram Analysis**.
+   - Discover dominant semantic prompt categories in **Theme Classifier (LDA)**.
+4. **Inspect LLM Performance**:
+   - Compare model wins, win rates, and head-to-head matchups in **Model Battle Arena**.
+   - Test ML winner prediction algorithms in **Classification**.
+   - View user feedback ratings in **User Sentiment**.
 
 ---
 
-## 📄 Licensing & Academic Credits
+## 💻 Technical Stack
 
-This software is open-source under the **MIT License**. Developed as a Data Mining & Business Intelligence (DMBI) academic project.
+- **GUI Framework**: `CustomTkinter` (Modern Tkinter extensions) & `Pillow`
+- **Data Mining & Analytics**: `Pandas`, `NumPy`, `Scikit-Learn`, `MLxtend`
+- **Natural Language Processing**: `NLTK` (VADER, WordNet, Stopwords)
+- **Data Visualization**: `Matplotlib` (Embedded via `FigureCanvasTkAgg` with custom interactive hover tooltips)
+
+---
+
+## 📜 License & Acknowledgments
+
+Developed as a Data Mining & Business Intelligence (DMBI) Analytics project for evaluating real-world Generative AI prompts and LLM benchmark performance.

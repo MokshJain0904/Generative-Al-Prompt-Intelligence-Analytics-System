@@ -39,17 +39,31 @@ class SimilarityPage(ctk.CTkScrollableFrame):
         # Title
         self.lbl_title = ctk.CTkLabel(
             master=self,
-            text="Cosine Similarity Analysis",
+            text="Duplicate Prompt & Semantic Similarity Finder",
             font=FONTS["title"],
             text_color=COLORS["text_primary"],
             anchor="w"
         )
-        self.lbl_title.grid(row=0, column=0, padx=10, pady=(0, 15), sticky="w")
+        self.lbl_title.grid(row=0, column=0, padx=10, pady=(0, 10), sticky="w")
+
+        # Plain-English Explanation Card
+        self.explanation_card = ctk.CTkFrame(self, fg_color=COLORS["card"], corner_radius=SHAPES["card_radius"])
+        self.explanation_card.grid(row=1, column=0, sticky="ew", padx=10, pady=(0, 15))
+        
+        self.lbl_exp = ctk.CTkLabel(
+            self.explanation_card,
+            text="💡 Plain-English Concept: Cosine Similarity measures mathematical similarity between prompts on a scale from 0% (unrelated) to 100% (identical). This helps detect near-duplicate user questions, save API costs, and cache response answers.",
+            font=FONTS["body"],
+            text_color=COLORS["text_primary"],
+            justify="left",
+            wraplength=1000
+        )
+        self.lbl_exp.pack(padx=15, pady=12, anchor="w")
         
         # 1. Controls & KPIs row
         # Split: Left Controls, Right KPI Cards
         self.top_row = ctk.CTkFrame(self, fg_color="transparent")
-        self.top_row.grid(row=1, column=0, sticky="ew", pady=(0, 15))
+        self.top_row.grid(row=2, column=0, sticky="ew", pady=(0, 15))
         self.top_row.grid_columnconfigure(0, weight=1)
         self.top_row.grid_columnconfigure(1, weight=1)
         
@@ -100,7 +114,7 @@ class SimilarityPage(ctk.CTkScrollableFrame):
         # Left side: Heatmap (first 40 records for readability)
         # Right side: Ranked similar pairs table
         self.visuals_container = ctk.CTkFrame(self, fg_color="transparent")
-        self.visuals_container.grid(row=2, column=0, sticky="nsew", padx=10, pady=(0, 15))
+        self.visuals_container.grid(row=3, column=0, sticky="nsew", padx=10, pady=(0, 15))
         self.visuals_container.grid_columnconfigure(0, weight=1)
         self.visuals_container.grid_columnconfigure(1, weight=1)
         self.visuals_container.grid_rowconfigure(0, weight=1)
@@ -117,7 +131,7 @@ class SimilarityPage(ctk.CTkScrollableFrame):
         
         # 3. Bottom Row: Query similarity Search panel
         self.query_panel = ctk.CTkFrame(self, fg_color=COLORS["card"], corner_radius=SHAPES["card_radius"])
-        self.query_panel.grid(row=3, column=0, sticky="nsew", padx=10)
+        self.query_panel.grid(row=4, column=0, sticky="nsew", padx=10)
         self.query_panel.grid_columnconfigure(0, weight=1)
         self.query_panel.grid_rowconfigure(1, weight=1)
         
@@ -191,14 +205,7 @@ class SimilarityPage(ctk.CTkScrollableFrame):
         """Thread worker."""
         try:
             from sklearn.feature_extraction.text import TfidfVectorizer
-            df_cl = self.state.get_clean_df()
-            if df_cl is None or df_cl.empty or "clean_text" not in df_cl.columns:
-                self.after(0, self.loading.hide)
-                return
-            texts = [str(t) for t in df_cl["clean_text"].dropna().tolist() if str(t).strip()]
-            if not texts:
-                self.after(0, self.loading.hide)
-                return
+            texts = self.state.df_clean["clean_text"].tolist()
             
             # Use dedicated TF-IDF vectorizer with all features for similarity analysis
             sim_vectorizer = TfidfVectorizer(max_features=None)
@@ -221,7 +228,7 @@ class SimilarityPage(ctk.CTkScrollableFrame):
     def load_results(self):
         """Populates layout frames and renders heatmap."""
         sim_mat = self.state.cache.get("similarity")
-        df_cl = self.state.get_clean_df()
+        df_cl = self.state.df_clean
         
         if sim_mat is None or df_cl is None or df_cl.empty:
             return

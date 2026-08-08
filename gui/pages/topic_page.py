@@ -34,16 +34,30 @@ class TopicPage(ctk.CTkScrollableFrame):
         # Title
         self.lbl_title = ctk.CTkLabel(
             master=self,
-            text="Topic Intelligence (LDA)",
+            text="Automatic Theme Classifier (LDA Topic Modeling)",
             font=FONTS["title"],
             text_color=COLORS["text_primary"],
             anchor="w"
         )
-        self.lbl_title.grid(row=0, column=0, padx=10, pady=(0, 15), sticky="w")
+        self.lbl_title.grid(row=0, column=0, padx=10, pady=(0, 10), sticky="w")
+
+        # Plain-English Explanation Card
+        self.explanation_card = ctk.CTkFrame(self, fg_color=COLORS["card"], corner_radius=SHAPES["card_radius"])
+        self.explanation_card.grid(row=1, column=0, sticky="ew", padx=10, pady=(0, 15))
+        
+        self.lbl_exp = ctk.CTkLabel(
+            self.explanation_card,
+            text="💡 Plain-English Concept: LDA Topic Modeling scans thousands of user prompts without manual human labeling, discovering high-level themes (e.g. Coding Tasks, Creative Writing, Mathematics, Philosophy) and ranking top keywords per topic.",
+            font=FONTS["body"],
+            text_color=COLORS["text_primary"],
+            justify="left",
+            wraplength=1000
+        )
+        self.lbl_exp.pack(padx=15, pady=12, anchor="w")
         
         # 1. Controls Row (Slider + Button)
         self.controls_panel = ctk.CTkFrame(self, fg_color=COLORS["card"], corner_radius=SHAPES["card_radius"])
-        self.controls_panel.grid(row=1, column=0, sticky="ew", padx=10, pady=(0, 15))
+        self.controls_panel.grid(row=2, column=0, sticky="ew", padx=10, pady=(0, 15))
         
         self.lbl_slider = ctk.CTkLabel(
             self.controls_panel, 
@@ -87,7 +101,7 @@ class TopicPage(ctk.CTkScrollableFrame):
         
         # 2. Natural Language Takeaways Banner
         self.banner_insight = ctk.CTkFrame(self, fg_color=COLORS["card"], corner_radius=8, border_width=1, border_color=COLORS["primary"][1])
-        self.banner_insight.grid(row=2, column=0, sticky="ew", padx=10, pady=(0, 15))
+        self.banner_insight.grid(row=3, column=0, sticky="ew", padx=10, pady=(0, 15))
         
         self.lbl_banner = ctk.CTkLabel(
             self.banner_insight,
@@ -103,7 +117,7 @@ class TopicPage(ctk.CTkScrollableFrame):
         # Left side: Scrollable Topic Cards
         # Right side: Distribution Chart + Document table
         self.workspace = ctk.CTkFrame(self, fg_color="transparent")
-        self.workspace.grid(row=3, column=0, sticky="nsew", padx=10)
+        self.workspace.grid(row=4, column=0, sticky="nsew", padx=10)
         self.workspace.grid_columnconfigure(0, weight=1)
         self.workspace.grid_columnconfigure(1, weight=1)
         self.workspace.grid_rowconfigure(0, weight=1)
@@ -171,21 +185,18 @@ class TopicPage(ctk.CTkScrollableFrame):
     def run_lda_model(self):
         """Thread worker."""
         try:
-            df_cl = self.state.get_clean_df()
-            if df_cl is None or df_cl.empty or "clean_text" not in df_cl.columns:
+            df_cl = self.state.df_clean
+            if df_cl is None or df_cl.empty:
                 self.after(0, self.loading.hide)
                 return
                 
             n_topics = int(self.slider_val.get())
-            texts = [str(t) for t in df_cl["clean_text"].dropna().tolist() if str(t).strip()]
-            if not texts:
-                self.after(0, self.loading.hide)
-                return
-            lda_res = run_lda_topic_model(texts, n_topics=n_topics)
+            lda_res = run_lda_topic_model(df_cl["clean_text"].tolist(), n_topics=n_topics)
             
             # Save in cache
             self.state.cache["lda"] = lda_res
             self.state.cache[f"lda_{n_topics}"] = lda_res
+            self.state.topic_results = lda_res
             
             self.after(0, self.load_results)
         except Exception as e:

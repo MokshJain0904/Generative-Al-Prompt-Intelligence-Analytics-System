@@ -26,9 +26,9 @@ def ensure_icons_exist():
         "association": draw_association,
         "sentiment": draw_sentiment,
         "battle": draw_battle,
-        "suitability": draw_suitability,
         "visualization": draw_visualization,
         "reports": draw_reports,
+        "board": draw_board,
         "settings": draw_settings,
         "about": draw_about,
         "hamburger": draw_hamburger,
@@ -171,7 +171,11 @@ def draw_logo(draw, size):
     draw.ellipse([18, 18, 46, 46], fill="#1E1F26")
     draw.ellipse([26, 26, 38, 38], fill="#00C2A8")
 
-def draw_suitability(draw, size):
-    # Badge / Star checkmark icon
-    draw.polygon([(12, 2), (15, 8), (21, 9), (17, 13), (18, 19), (12, 16), (6, 19), (7, 13), (3, 9), (9, 8)], fill="#6C5CE7")
-
+def draw_board(draw, size):
+    # Kanban / Navigation board icon
+    draw.rectangle([3, 3, 21, 21], outline="#9298A9", width=2)
+    draw.line([9, 3, 9, 21], fill="#9298A9", width=2)
+    draw.line([15, 3, 15, 21], fill="#9298A9", width=2)
+    draw.rectangle([4, 5, 8, 9], fill="#6C5CE7")
+    draw.rectangle([10, 5, 14, 14], fill="#00C2A8")
+    draw.rectangle([16, 5, 20, 11], fill="#9298A9")
