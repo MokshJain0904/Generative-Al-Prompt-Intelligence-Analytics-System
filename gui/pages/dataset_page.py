@@ -122,7 +122,19 @@ class DatasetPage(ctk.CTkFrame):
             corner_radius=SHAPES["button_radius"],
             command=self.export_csv
         )
-        self.btn_export.pack(side="right")
+        self.btn_export.pack(side="right", padx=(5, 0))
+        
+        self.btn_restore = ctk.CTkButton(
+            master=self.actions_container,
+            text="🔄 Restore Original Dataset",
+            font=FONTS["caption_bold"],
+            fg_color=COLORS["card"],
+            text_color=COLORS["text_primary"],
+            hover_color=COLORS["hover"],
+            corner_radius=SHAPES["button_radius"],
+            command=self.restore_original_dataset
+        )
+        self.btn_restore.pack(side="right", padx=(5, 5))
         
         self.lbl_records_found = ctk.CTkLabel(
             master=self.actions_container,
@@ -220,3 +232,29 @@ class DatasetPage(ctk.CTkFrame):
         self.filtered_df.to_csv(export_path, index=True)
         self.app.update_status(f"Exported filtered rows to: {os.path.basename(export_path)}")
         logger.info(f"Filtered dataset CSV exported to: {export_path}")
+        
+    def restore_original_dataset(self):
+        """Restores the original benchmark dataset and refreshes state."""
+        try:
+            self.app.update_status("Restoring original benchmark dataset...")
+            from scripts.convert_lmsys_dataset import run_conversion
+            from core.data_parser import parse_dataset
+            from core.preprocessing import filter_english_records, preprocess_dataframe
+            
+            run_conversion()
+            dataset_path = os.path.join(
+                os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                "data", "dataset.txt"
+            )
+            df = parse_dataset(dataset_path)
+            df = filter_english_records(df)
+            self.state.df_records = df
+            df_comp = df[df["Type"] == "comparison"].reset_index(drop=True)
+            self.state.df_clean = preprocess_dataframe(df_comp, "Prompt") if not df_comp.empty else pd.DataFrame()
+            self.state.clear_cache()
+            self.apply_filters()
+            self.app.update_status(f"Restored original benchmark dataset ({len(df)} records loaded)")
+            logger.info(f"Successfully restored original benchmark dataset with {len(df)} records.")
+        except Exception as e:
+            logger.error(f"Failed to restore original dataset: {e}", exc_info=True)
+            self.app.update_status(f"Failed to restore dataset: {e}")

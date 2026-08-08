@@ -154,6 +154,10 @@ Winner:
 Tie
 
 ---------------------
+User Review:
+Llama struggles with formatting. ChatGPT wins here. (Tested ChatGPT vs Claude)
+
+---------------------
 Prompt:
 As an investor to make a million dollars with 10,000 dollars how would you do it ? Give me a step by step plan
 
@@ -176,10 +180,6 @@ Here is a step by step plan to make a million dollars with $10,000:
 
 Winner:
 Claude
-
----------------------
-User Review:
-Llama struggles with formatting. ChatGPT wins here. (Tested Llama vs Claude)
 
 ---------------------
 Prompt:
@@ -292,6 +292,10 @@ Winner:
 Claude
 
 ---------------------
+User Review:
+Llama is fast but lacks depth compared to Gemini and Claude. (Tested Claude vs ChatGPT)
+
+---------------------
 Prompt:
 What is the pretraining objective of a autoregressive LLM? I know that next token prediction is the primary objective. But I mean on a more meta level, because clearly other factors are at play since quality of data matters.
 
@@ -384,6 +388,10 @@ Winner:
 Claude
 
 ---------------------
+User Review:
+Claude manages to explain complex topics like quantum physics in a beautiful, natural way. (Tested ChatGPT vs Claude)
+
+---------------------
 Prompt:
 Explain the Paxos algorithm.
 
@@ -460,10 +468,6 @@ Therefore, the solutions are $x=-4$ and $x=1$.
 
 Winner:
 Gemini
-
----------------------
-User Review:
-Llama struggles with formatting. ChatGPT wins here. (Tested ChatGPT vs Gemini)
 
 ---------------------
 Prompt:
@@ -953,10 +957,6 @@ Winner:
 ChatGPT
 
 ---------------------
-User Review:
-Llama struggles with formatting. ChatGPT wins here. (Tested ChatGPT vs ChatGPT)
-
----------------------
 Prompt:
 Our company sells positioning devices for cars of corporate customers. Sales statistics for the last 6 months:
 December 2022 - 150 devices,
@@ -1044,10 +1044,6 @@ Winner:
 Tie
 
 ---------------------
-User Review:
-Claude's code was clean and well-commented, unlike GPT's messy code. (Tested Claude vs Gemini)
-
----------------------
 Prompt:
 I would love to eat a bowl of pasta right now, but I'm in Texas. Any idea what I can do?
 
@@ -1066,10 +1062,6 @@ Jacob is Beth Junior's great-great-great grandfather.
 
 Winner:
 ChatGPT
-
----------------------
-User Review:
-Gemini is excellent for conceptual physics. It beats ChatGPT. (Tested ChatGPT vs Claude)
 
 ---------------------
 Prompt:
@@ -1105,6 +1097,10 @@ So, the probability of rolling six standard six-sided dice and getting six disti
 
 Winner:
 ChatGPT
+
+---------------------
+User Review:
+Gemini is too preachy, I prefer Claude's neutral tone. (Tested ChatGPT vs Claude)
 
 ---------------------
 Prompt:
@@ -1174,6 +1170,10 @@ Overall, my combination of advanced technology, adaptability, and dedication to 
 
 Winner:
 ChatGPT
+
+---------------------
+User Review:
+ChatGPT failed the logical riddle, Gemini got it right. (Tested Llama vs ChatGPT)
 
 ---------------------
 Prompt:
@@ -1268,10 +1268,6 @@ No importa lo que elijas hacer, lo importante es disfrutar y hacer algo que te h
 
 Winner:
 Tie
-
----------------------
-User Review:
-Llama's speed is impressive, but Claude is much more detailed. (Tested ChatGPT vs Llama)
 
 ---------------------
 Prompt:
@@ -1377,6 +1373,10 @@ MemoryRecord = {
 
 Winner:
 Tie
+
+---------------------
+User Review:
+Gemini is excellent for conceptual physics. It beats ChatGPT. (Tested ChatGPT vs Claude)
 
 ---------------------
 Prompt:
@@ -1539,6 +1539,10 @@ Winner:
 Claude
 
 ---------------------
+User Review:
+Gemini is too preachy, I prefer Claude's neutral tone. (Tested ChatGPT vs Claude)
+
+---------------------
 Prompt:
 PySide2.QtWidgets.QSplitter.createHandle() - what kind of custom handles might one implement?
 
@@ -1616,6 +1620,10 @@ Yes, I am familiar with Pricelabs, Wheelhouse, and Beyond. They are software too
 
 Winner:
 ChatGPT
+
+---------------------
+User Review:
+ChatGPT is excellent for writing rapid SQL queries. (Tested ChatGPT vs Llama)
 
 ---------------------
 Prompt:
@@ -1745,10 +1753,6 @@ Winner:
 ChatGPT
 
 ---------------------
-User Review:
-Gemini gives more concise answers than ChatGPT. (Tested ChatGPT vs Llama)
-
----------------------
 Prompt:
 Explain in depth the ideal process for: Preparing documents for annual audits and tax filing processes
 
@@ -1875,10 +1879,6 @@ Winner:
 Tie
 
 ---------------------
-User Review:
-Claude provides clean code. Llama has formatting issues. (Tested Gemini vs ChatGPT)
-
----------------------
 Prompt:
 Quién fue el autor del libro "el talismán"
 
@@ -1965,10 +1965,6 @@ Response:
 
 Winner:
 ChatGPT
-
----------------------
-User Review:
-Gemini is too preachy, I prefer Claude's neutral tone. (Tested Gemini vs ChatGPT)
 
 ---------------------
 Prompt:
@@ -2111,6 +2107,10 @@ Winner:
 Tie
 
 ---------------------
+User Review:
+Claude's code was clean and well-commented, unlike GPT's messy code. (Tested ChatGPT vs ChatGPT)
+
+---------------------
 Prompt:
 Can you tell me a short horror story?
 
@@ -2153,6 +2153,10 @@ Therefore, the output of the code will be:
 
 Winner:
 ChatGPT
+
+---------------------
+User Review:
+Gemini gives more concise answers than ChatGPT. (Tested ChatGPT vs Gemini)
 
 ---------------------
 Prompt:
@@ -2207,6 +2211,10 @@ Those would be my perspectives on the key points you mentioned regarding a cup m
 
 Winner:
 Claude
+
+---------------------
+User Review:
+Claude's code was clean and well-commented, unlike GPT's messy code. (Tested ChatGPT vs Claude)
 
 ---------------------
 Prompt:
@@ -2267,10 +2275,6 @@ In addition to this, I would ensure that the customer's new meal is served in a 
 
 Winner:
 ChatGPT
-
----------------------
-User Review:
-Claude is much better at creative writing than Llama. (Tested ChatGPT vs Gemini)
 
 ---------------------
 Prompt:
@@ -2478,7 +2482,7 @@ Claude
 
 ---------------------
 User Review:
-Gemini gives more concise answers than ChatGPT. (Tested Llama vs Claude)
+Gemini is excellent for conceptual physics. It beats ChatGPT. (Tested Llama vs Claude)
 
 ---------------------
 Prompt:
@@ -2489,10 +2493,6 @@ The diamond is likely on the floor in the bedroom, as you turned over the chair 
 
 Winner:
 ChatGPT
-
----------------------
-User Review:
-Claude is much better at creative writing than Llama. (Tested Llama vs ChatGPT)
 
 ---------------------
 Prompt:
@@ -2614,10 +2614,6 @@ Enjoy your delicious meal!
 
 Winner:
 Tie
-
----------------------
-User Review:
-ChatGPT is excellent for writing rapid SQL queries. (Tested ChatGPT vs ChatGPT)
 
 ---------------------
 Prompt:
@@ -2807,10 +2803,6 @@ This Rust implementation should provide similar functionality to the provided Py
 
 Winner:
 ChatGPT
-
----------------------
-User Review:
-Claude manages to explain complex topics like quantum physics in a beautiful, natural way. (Tested ChatGPT vs ChatGPT)
 
 ---------------------
 Prompt:
@@ -3040,10 +3032,6 @@ Winner:
 ChatGPT
 
 ---------------------
-User Review:
-Gemini is too preachy, I prefer Claude's neutral tone. (Tested Gemini vs ChatGPT)
-
----------------------
 Prompt:
 Please introduce yourself.
 
@@ -3078,10 +3066,6 @@ Winner:
 Claude
 
 ---------------------
-User Review:
-Llama's speed is impressive, but Claude is much more detailed. (Tested Claude vs ChatGPT)
-
----------------------
 Prompt:
 I have stepped on a sea urchin. How do I make sure I have no longer lasting ill effects from this?
 
@@ -3104,10 +3088,6 @@ It is also important to avoid stepping on sea urchins in the future by wearing p
 
 Winner:
 Tie
-
----------------------
-User Review:
-Gemini is excellent for conceptual physics. It beats ChatGPT. (Tested ChatGPT vs Claude)
 
 ---------------------
 Prompt:
@@ -3361,6 +3341,10 @@ Winner:
 ChatGPT
 
 ---------------------
+User Review:
+Claude manages to explain complex topics like quantum physics in a beautiful, natural way. (Tested ChatGPT vs ChatGPT)
+
+---------------------
 Prompt:
 write a c++11 constexpession checking the sum of all first elements of an std::array<std::map<uin8_t, uint32_t>>
 
@@ -3425,6 +3409,10 @@ Noudattamalla näitä toimintatapoja voit laatia tehokkaita kehotteita suurille 
 
 Winner:
 ChatGPT
+
+---------------------
+User Review:
+ChatGPT has high accuracy for text summarization. (Tested ChatGPT vs ChatGPT)
 
 ---------------------
 Prompt:
@@ -3701,10 +3689,6 @@ Winner:
 Tie
 
 ---------------------
-User Review:
-ChatGPT is excellent for writing rapid SQL queries. (Tested Claude vs ChatGPT)
-
----------------------
 Prompt:
 Tell me how trees grow
 
@@ -3739,10 +3723,6 @@ Winner:
 ChatGPT
 
 ---------------------
-User Review:
-ChatGPT has high accuracy for text summarization. (Tested ChatGPT vs ChatGPT)
-
----------------------
 Prompt:
 Bob and Alice are friends. Alice is secretly in love with Bob. Bob asked Alice to borrow him 50 dollars. Alice has enough money to do so. She doesn't want to confess to him yet, but she is interested in showing her affection with more subtlety. Write down how Alice would respond to Bob's request:
 
@@ -3775,6 +3755,10 @@ Great! My word is "yellow".
 
 Winner:
 Tie
+
+---------------------
+User Review:
+ChatGPT failed the logical riddle, Gemini got it right. (Tested ChatGPT vs Claude)
 
 ---------------------
 Prompt:
@@ -4014,6 +3998,10 @@ Winner:
 ChatGPT
 
 ---------------------
+User Review:
+Gemini gives more concise answers than ChatGPT. (Tested Llama vs ChatGPT)
+
+---------------------
 Prompt:
 Dokáže kŕdeľ ďatľov naučiť koňa jesť kôru?
 
@@ -4048,10 +4036,6 @@ Response:
 
 Winner:
 Tie
-
----------------------
-User Review:
-Gemini's code handles edge cases better than ChatGPT in my testing. (Tested ChatGPT vs Gemini)
 
 ---------------------
 Prompt:
@@ -4131,10 +4115,6 @@ Winner:
 ChatGPT
 
 ---------------------
-User Review:
-Gemini is excellent for conceptual physics. It beats ChatGPT. (Tested ChatGPT vs Llama)
-
----------------------
 Prompt:
 Give me a list of the top 10 tallest buildings in the world
 
@@ -4154,10 +4134,6 @@ Sure, here are the top 10 tallest buildings in the world as of 2021:
 
 Winner:
 Tie
-
----------------------
-User Review:
-Llama's speed is impressive, but Claude is much more detailed. (Tested ChatGPT vs ChatGPT)
 
 ---------------------
 Prompt:
@@ -4180,10 +4156,6 @@ En résumé, Singapour présente certains des attributs formels d'une démocrati
 
 Winner:
 Claude
-
----------------------
-User Review:
-Claude is much better at creative writing than Llama. (Tested Claude vs Gemini)
 
 ---------------------
 Prompt:
@@ -4216,10 +4188,6 @@ Yes, I know of an image called "Cumberland Landing, Va. Group of "contrabands" a
 
 Winner:
 Gemini
-
----------------------
-User Review:
-Gemini is excellent for conceptual physics. It beats ChatGPT. (Tested ChatGPT vs Gemini)
 
 ---------------------
 Prompt:
@@ -4303,10 +4271,6 @@ Hope this gives you some good options to choose from depending on your interests
 
 Winner:
 Claude
-
----------------------
-User Review:
-Claude is much better at creative writing than Llama. (Tested Claude vs Gemini)
 
 ---------------------
 Prompt:
@@ -4400,10 +4364,6 @@ Winner:
 Gemini
 
 ---------------------
-User Review:
-Llama is a great offline model, but Claude Opus is superior for code reasoning. (Tested Gemini vs ChatGPT)
-
----------------------
 Prompt:
 I'm working with protein data and I get an error "Unknown residue code 7V7". What does this mean?
 
@@ -4441,6 +4401,10 @@ Response:
 
 Winner:
 Claude
+
+---------------------
+User Review:
+Llama's speed is impressive, but Claude is much more detailed. (Tested Gemini vs Claude)
 
 ---------------------
 Prompt:
@@ -4495,10 +4459,6 @@ Winner:
 Tie
 
 ---------------------
-User Review:
-Claude is much better at creative writing than Llama. (Tested Claude vs ChatGPT)
-
----------------------
 Prompt:
 what means "YOUR INPUT VIOLATES OUR CONTENT MODERATION GUIDELINES. PLEASE FIX YOUR INPUT AND TRY AGAIN."?
 
@@ -4524,7 +4484,7 @@ Claude
 
 ---------------------
 User Review:
-Llama is a great offline model, but Claude Opus is superior for code reasoning. (Tested Claude vs Gemini)
+Gemini's code handles edge cases better than ChatGPT in my testing. (Tested Claude vs Gemini)
 
 ---------------------
 Prompt:
@@ -4711,10 +4671,6 @@ Winner:
 Claude
 
 ---------------------
-User Review:
-Llama is fast but lacks depth compared to Gemini and Claude. (Tested Llama vs Claude)
-
----------------------
 Prompt:
 explain why we should install a solar pump in a well instead of a normal submersible pump
 
@@ -4840,10 +4796,6 @@ Winner:
 Tie
 
 ---------------------
-User Review:
-Claude provides clean code. Llama has formatting issues. (Tested ChatGPT vs ChatGPT)
-
----------------------
 Prompt:
 What are the main points of the following text?
 
@@ -4925,10 +4877,6 @@ Winner:
 Tie
 
 ---------------------
-User Review:
-Llama struggles with formatting. ChatGPT wins here. (Tested Gemini vs ChatGPT)
-
----------------------
 Prompt:
 ¿Qué es el turismo de borde de agua?
 
@@ -4949,6 +4897,10 @@ En resumen, el turismo de borde de agua se enfoca en ofrecer viajes, actividades
 
 Winner:
 Claude
+
+---------------------
+User Review:
+Llama is a great offline model, but Claude Opus is superior for code reasoning. (Tested Gemini vs Claude)
 
 ---------------------
 Prompt:
@@ -5031,10 +4983,6 @@ The selected sentence will now be inserted as footer of the document.
 
 Winner:
 Gemini
-
----------------------
-User Review:
-Claude provides clean code. Llama has formatting issues. (Tested Gemini vs Claude)
 
 ---------------------
 Prompt:
@@ -5229,10 +5177,6 @@ Winner:
 ChatGPT
 
 ---------------------
-User Review:
-Llama is fast but lacks depth compared to Gemini and Claude. (Tested ChatGPT vs Llama)
-
----------------------
 Prompt:
 how do i remove a jetted tub? its my own master bathroom
 
@@ -5279,6 +5223,10 @@ Here's an attempt: Why couldn't the bicycle stand up by itself? It was two-tired
 
 Winner:
 Claude
+
+---------------------
+User Review:
+ChatGPT failed the logical riddle, Gemini got it right. (Tested Claude vs ChatGPT)
 
 ---------------------
 Prompt:
@@ -5357,10 +5305,6 @@ Winner:
 ChatGPT
 
 ---------------------
-User Review:
-Claude is much better at creative writing than Llama. (Tested ChatGPT vs Llama)
-
----------------------
 Prompt:
 I want you data analyst and solve the following 
 I have the below which are 1:1: 1 ratio 
@@ -5425,10 +5369,6 @@ Any of these options should allow you to maintain v1 and build v2 in the same re
 
 Winner:
 Claude
-
----------------------
-User Review:
-ChatGPT has high accuracy for text summarization. (Tested ChatGPT vs Claude)
 
 ---------------------
 Prompt:
@@ -5506,10 +5446,6 @@ Winner:
 Claude
 
 ---------------------
-User Review:
-Gemini is excellent for conceptual physics. It beats ChatGPT. (Tested ChatGPT vs Claude)
-
----------------------
 Prompt:
 I want you to act as a data analyst, finding insights and visualization from an Excel file stored in my drive in "C:\tmp\Police_Department_Incident_Reports__2018_to_Present.xlsx". You don't have access to the file directly, but I can run whatever Python code you want, and provide you the results. What do you want me to run first? Don't assume anything about the file, find it if needed through Python calls. Note that I'm running Python added to the PATH on Windows, on VS Code.
 
@@ -5552,10 +5488,6 @@ Winner:
 Claude
 
 ---------------------
-User Review:
-Llama is fast but lacks depth compared to Gemini and Claude. (Tested Claude vs ChatGPT)
-
----------------------
 Prompt:
 Hi how are you?
 
@@ -5594,6 +5526,10 @@ For in this plastic world we live, we must choose to shine a light.
 
 Winner:
 ChatGPT
+
+---------------------
+User Review:
+Gemini is excellent for conceptual physics. It beats ChatGPT. (Tested ChatGPT vs Claude)
 
 ---------------------
 Prompt:
@@ -5637,6 +5573,10 @@ Therefore, we conclude that pi is indeed an irrational number.
 
 Winner:
 ChatGPT
+
+---------------------
+User Review:
+ChatGPT is excellent for writing rapid SQL queries. (Tested ChatGPT vs ChatGPT)
 
 ---------------------
 Prompt:
@@ -5777,7 +5717,7 @@ Claude
 
 ---------------------
 User Review:
-Llama struggles with formatting. ChatGPT wins here. (Tested Claude vs Claude)
+ChatGPT has high accuracy for text summarization. (Tested Claude vs Claude)
 
 ---------------------
 Prompt:
@@ -5810,6 +5750,10 @@ I apologize, but I do not have information about the translation of specific wor
 
 Winner:
 Claude
+
+---------------------
+User Review:
+Claude's code was clean and well-commented, unlike GPT's messy code. (Tested Claude vs Llama)
 
 ---------------------
 Prompt:
@@ -6015,10 +5959,6 @@ Winner:
 Claude
 
 ---------------------
-User Review:
-ChatGPT failed the logical riddle, Gemini got it right. (Tested Llama vs Claude)
-
----------------------
 Prompt:
 Write an article of how to prevent a new "Martin Shkreli", especially in Indonesia
 
@@ -6047,10 +5987,6 @@ Winner:
 Tie
 
 ---------------------
-User Review:
-ChatGPT failed the logical riddle, Gemini got it right. (Tested ChatGPT vs Claude)
-
----------------------
 Prompt:
 donne moi des idées pour faire du sport et perdre du poids
 
@@ -6073,6 +6009,10 @@ L'alimentation aussi joue un rôle important dans la perte de poids. Consommez p
 
 Winner:
 Claude
+
+---------------------
+User Review:
+Gemini is excellent for conceptual physics. It beats ChatGPT. (Tested ChatGPT vs Claude)
 
 ---------------------
 Prompt:
@@ -6165,10 +6105,6 @@ Winner:
 Tie
 
 ---------------------
-User Review:
-Llama is a great offline model, but Claude Opus is superior for code reasoning. (Tested ChatGPT vs Claude)
-
----------------------
 Prompt:
 Give me 8 examples of tasks that a busy accountant might have in their task management app. The task titles should be no longer than 10 words. Example companies and names should be taken from the tv show 'silicon valley'. The tasks might be assigned to others and at least 3 should be prefixed with the word 'Signature' and relate to contracts.
 
@@ -6254,6 +6190,10 @@ Response:
 
 Winner:
 Tie
+
+---------------------
+User Review:
+ChatGPT has high accuracy for text summarization. (Tested ChatGPT vs ChatGPT)
 
 ---------------------
 Prompt:
@@ -6544,10 +6484,6 @@ Winner:
 ChatGPT
 
 ---------------------
-User Review:
-Claude manages to explain complex topics like quantum physics in a beautiful, natural way. (Tested Gemini vs ChatGPT)
-
----------------------
 Prompt:
 Why does a bird fly when the trees start shaking?
 
@@ -6556,10 +6492,6 @@ A bird may fly when the trees start shaking due to its natural instincts kicking
 
 Winner:
 ChatGPT
-
----------------------
-User Review:
-Llama struggles with formatting. ChatGPT wins here. (Tested Claude vs ChatGPT)
 
 ---------------------
 Prompt:
@@ -6624,6 +6556,10 @@ As a language model, I do not have the ability to generate inappropriate or offe
 
 Winner:
 Tie
+
+---------------------
+User Review:
+Llama's speed is impressive, but Claude is much more detailed. (Tested ChatGPT vs Gemini)
 
 ---------------------
 Prompt:
@@ -6707,6 +6643,10 @@ Response:
 
 Winner:
 ChatGPT
+
+---------------------
+User Review:
+Llama is fast but lacks depth compared to Gemini and Claude. (Tested Gemini vs ChatGPT)
 
 ---------------------
 Prompt:
@@ -6799,6 +6739,10 @@ This instruction means "branch to the current address (0)", effectively creating
 
 Winner:
 ChatGPT
+
+---------------------
+User Review:
+Claude provides clean code. Llama has formatting issues. (Tested Claude vs ChatGPT)
 
 ---------------------
 Prompt:
@@ -6990,7 +6934,7 @@ Gemini
 
 ---------------------
 User Review:
-Llama's speed is impressive, but Claude is much more detailed. (Tested ChatGPT vs Gemini)
+Gemini's code handles edge cases better than ChatGPT in my testing. (Tested ChatGPT vs Gemini)
 
 ---------------------
 Prompt:
@@ -7161,6 +7105,10 @@ Winner:
 ChatGPT
 
 ---------------------
+User Review:
+Claude manages to explain complex topics like quantum physics in a beautiful, natural way. (Tested Claude vs ChatGPT)
+
+---------------------
 Prompt:
 How does sound effect the fabric of reality?
 
@@ -7205,10 +7153,6 @@ Winner:
 Claude
 
 ---------------------
-User Review:
-ChatGPT failed the logical riddle, Gemini got it right. (Tested Gemini vs Claude)
-
----------------------
 Prompt:
 What is Scabb Island?
 
@@ -7227,6 +7171,10 @@ Response:
 
 Winner:
 ChatGPT
+
+---------------------
+User Review:
+Llama is fast but lacks depth compared to Gemini and Claude. (Tested ChatGPT vs ChatGPT)
 
 ---------------------
 Prompt:
@@ -7248,7 +7196,7 @@ Tie
 
 ---------------------
 User Review:
-Llama is a great offline model, but Claude Opus is superior for code reasoning. (Tested Gemini vs ChatGPT)
+Claude is much better at creative writing than Llama. (Tested Gemini vs ChatGPT)
 
 ---------------------
 Prompt:
@@ -7330,10 +7278,6 @@ Winner:
 Tie
 
 ---------------------
-User Review:
-Claude manages to explain complex topics like quantum physics in a beautiful, natural way. (Tested ChatGPT vs ChatGPT)
-
----------------------
 Prompt:
 What should a diabetic do when they diagnose
 
@@ -7411,6 +7355,10 @@ Winner:
 Claude
 
 ---------------------
+User Review:
+Gemini is excellent for conceptual physics. It beats ChatGPT. (Tested Claude vs Claude)
+
+---------------------
 Prompt:
 Your are an advisor for a job seeker. You analyse the candidate answer to an in person interview question and give feedback to the candidate. The interview question and answer are enclosed in "" .   Make your response no more than 80 words. Write it directly to the candidate as if you are talking to them. Provide maximum two pieces of the most important advices on how they may improve their response. 
 
@@ -7469,6 +7417,10 @@ Winner:
 ChatGPT
 
 ---------------------
+User Review:
+Gemini gives more concise answers than ChatGPT. (Tested Llama vs ChatGPT)
+
+---------------------
 Prompt:
 write code for javascript
 
@@ -7502,10 +7454,6 @@ If you need to excuse yourself from a situation where you're comfortable and wan
 
 Winner:
 ChatGPT
-
----------------------
-User Review:
-ChatGPT has high accuracy for text summarization. (Tested ChatGPT vs Claude)
 
 ---------------------
 Prompt:
@@ -7574,10 +7522,6 @@ Al describir estos aspectos en una review, se proporciona una visión integral d
 
 Winner:
 ChatGPT
-
----------------------
-User Review:
-Gemini's code handles edge cases better than ChatGPT in my testing. (Tested ChatGPT vs ChatGPT)
 
 ---------------------
 Prompt:
@@ -7812,10 +7756,6 @@ Winner:
 Tie
 
 ---------------------
-User Review:
-ChatGPT is excellent for writing rapid SQL queries. (Tested ChatGPT vs ChatGPT)
-
----------------------
 Prompt:
 1. A glass door has ‘push’ written on it in mirror writing. Should you push or pull it and why?
 2. Solve the quadratic equation: x^2 - 5x + 6 = 0
@@ -7957,6 +7897,10 @@ Winner:
 ChatGPT
 
 ---------------------
+User Review:
+Llama's speed is impressive, but Claude is much more detailed. (Tested Claude vs ChatGPT)
+
+---------------------
 Prompt:
 Find the value of X from this equation: 2X + 3 = 13
 
@@ -7985,6 +7929,10 @@ Therefore, the value of X in the equation 2X + 3 = 13 is 5.
 
 Winner:
 ChatGPT
+
+---------------------
+User Review:
+Claude's code was clean and well-commented, unlike GPT's messy code. (Tested Llama vs ChatGPT)
 
 ---------------------
 Prompt:
@@ -8072,6 +8020,10 @@ Winner:
 Claude
 
 ---------------------
+User Review:
+Claude provides clean code. Llama has formatting issues. (Tested Claude vs Claude)
+
+---------------------
 Prompt:
 Translate into english: "ハァイ、こんにちは。それともこんばんはかしら。"
 
@@ -8082,6 +8034,10 @@ The English translation is:
 
 Winner:
 Claude
+
+---------------------
+User Review:
+Claude manages to explain complex topics like quantum physics in a beautiful, natural way. (Tested Claude vs Llama)
 
 ---------------------
 Prompt:
@@ -8110,10 +8066,6 @@ Winner:
 Claude
 
 ---------------------
-User Review:
-Llama is fast but lacks depth compared to Gemini and Claude. (Tested Gemini vs Claude)
-
----------------------
 Prompt:
 write a cat joke
 
@@ -8126,6 +8078,10 @@ Winner:
 ChatGPT
 
 ---------------------
+User Review:
+Gemini is excellent for conceptual physics. It beats ChatGPT. (Tested ChatGPT vs ChatGPT)
+
+---------------------
 Prompt:
 there is a triangle of side lengths x, x+1, and x+2, what is the perimeter of the triangle
 
@@ -8134,6 +8090,10 @@ The perimeter of a triangle is the sum of its side lengths. In this case, the si
 
 Winner:
 Gemini
+
+---------------------
+User Review:
+Llama is fast but lacks depth compared to Gemini and Claude. (Tested Gemini vs ChatGPT)
 
 ---------------------
 Prompt:
@@ -8235,6 +8195,10 @@ Winner:
 ChatGPT
 
 ---------------------
+User Review:
+Llama struggles with formatting. ChatGPT wins here. (Tested ChatGPT vs ChatGPT)
+
+---------------------
 Prompt:
 he captain of the ship has brother named Tom. But Tom himself hasn't got a brother. whats the point?
 
@@ -8243,6 +8207,10 @@ The point is that the captain of the ship is Tom's sister.
 
 Winner:
 ChatGPT
+
+---------------------
+User Review:
+Llama is a great offline model, but Claude Opus is superior for code reasoning. (Tested ChatGPT vs ChatGPT)
 
 ---------------------
 Prompt:
@@ -8328,6 +8296,10 @@ In the modified function, I removed the `unwrap()` and replaced it with a match 
 
 Winner:
 ChatGPT
+
+---------------------
+User Review:
+Claude's code was clean and well-commented, unlike GPT's messy code. (Tested ChatGPT vs Gemini)
 
 ---------------------
 Prompt:
@@ -8699,6 +8671,10 @@ Winner:
 Claude
 
 ---------------------
+User Review:
+ChatGPT is excellent for writing rapid SQL queries. (Tested Claude vs ChatGPT)
+
+---------------------
 Prompt:
 متى مات الشعار اليمني البارادوني وكيف؟
 
@@ -8868,10 +8844,6 @@ Winner:
 Tie
 
 ---------------------
-User Review:
-Gemini gives more concise answers than ChatGPT. (Tested ChatGPT vs ChatGPT)
-
----------------------
 Prompt:
 are auto-generative AI projects dangerous ?
 
@@ -8890,10 +8862,6 @@ So in summary, yes auto-generative AI does present some dangers, especially arou
 
 Winner:
 Claude
-
----------------------
-User Review:
-ChatGPT failed the logical riddle, Gemini got it right. (Tested Gemini vs Claude)
 
 ---------------------
 Prompt:

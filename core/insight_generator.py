@@ -162,3 +162,108 @@ def generate_ngram_insights(ngram_compare_df):
     except Exception:
         insight = "N-Gram analysis highlights differences in frequent phrasing distributions between user prompts and system reviews."
     return insight
+
+def generate_dataset_overview_insights(df_records, df_clean=None):
+    """
+    Extracts comprehensive overview statistics, topic domain classification,
+    and executive insights from an uploaded or loaded dataset.
+    """
+    if df_records is None or df_records.empty:
+        return {
+            "total_records": 0,
+            "prompts_count": 0,
+            "reviews_count": 0,
+            "avg_prompt_len": 0.0,
+            "vocab_size": 0,
+            "topic_domain": "No Dataset Loaded",
+            "top_keywords": [],
+            "top_winner": "N/A",
+            "executive_summary": "No dataset is currently loaded. Please upload a dataset file to generate insights."
+        }
+        
+    total_records = len(df_records)
+    df_comp = df_records[df_records["Type"] == "comparison"]
+    df_rev = df_records[df_records["Type"] == "review"]
+    
+    prompts_count = len(df_comp)
+    reviews_count = len(df_rev)
+    
+    # Calculate average prompt word length
+    avg_prompt_len = 0.0
+    if prompts_count > 0:
+        lens = df_comp["Prompt"].astype(str).apply(lambda x: len(x.split()))
+        avg_prompt_len = round(float(lens.mean()), 1)
+        
+    # Vocab size & top keywords
+    all_tokens = []
+    if df_clean is not None and "clean_text" in df_clean.columns and not df_clean.empty:
+        for text in df_clean["clean_text"].dropna():
+            all_tokens.extend(str(text).split())
+    else:
+        for p in df_comp["Prompt"].dropna():
+            all_tokens.extend([w.lower().strip(".,!?()[]\"'") for w in str(p).split() if len(w) > 2])
+            
+    vocab_size = len(set(all_tokens))
+    
+    # Keyword frequencies
+    from collections import Counter
+    counts = Counter(all_tokens)
+    basic_stops = {"the", "and", "that", "this", "for", "with", "you", "are", "have", "not", "what", "how", "can", "your", "from", "will", "would", "about", "there", "their"}
+    filtered_counts = Counter({w: c for w, c in counts.items() if w not in basic_stops and len(w) > 2})
+    top_keywords = [w for w, _ in filtered_counts.most_common(8)]
+    
+    # Topic domain detection based on keywords vocabulary
+    top_20_words = set([w for w, _ in filtered_counts.most_common(30)])
+    coding_terms = {"code", "python", "function", "sql", "write", "bug", "error", "script", "api", "array", "javascript", "class", "def", "return"}
+    creative_terms = {"story", "poem", "essay", "novel", "write", "fiction", "recipe", "dialogue", "creative", "character", "song"}
+    math_terms = {"calculate", "equation", "solve", "math", "proof", "logic", "number", "matrix", "derivative", "integral"}
+    
+    coding_overlap = len(top_20_words.intersection(coding_terms))
+    creative_overlap = len(top_20_words.intersection(creative_terms))
+    math_overlap = len(top_20_words.intersection(math_terms))
+    
+    if coding_overlap >= 2:
+        topic_domain = "Software Engineering & Coding"
+    elif creative_overlap >= 2:
+        topic_domain = "Creative Content & Narrative Writing"
+    elif math_overlap >= 2:
+        topic_domain = "Mathematics & Analytical Reasoning"
+    else:
+        topic_domain = "General Conversational & Multi-domain QA"
+        
+    # Winner model distribution
+    top_winner = "N/A"
+    winner_share_str = ""
+    if prompts_count > 0 and "Winner" in df_comp.columns:
+        valid_winners = df_comp["Winner"].astype(str).str.strip()
+        valid_winners = valid_winners[valid_winners != ""]
+        if not valid_winners.empty:
+            w_counts = valid_winners.value_counts()
+            top_winner = w_counts.idxmax()
+            top_share = round((w_counts.max() / len(valid_winners)) * 100, 1)
+            winner_share_str = f"**{top_winner}** leads model comparisons with **{top_share}%** win share."
+            
+    kw_str = ", ".join([f"*{w}*" for w in top_keywords[:4]]) if top_keywords else "N/A"
+    
+    # Build Executive Summary text
+    summary_parts = [
+        f"The uploaded dataset contains **{total_records:,} total records** ({prompts_count:,} model prompts, {reviews_count:,} user reviews).",
+        f"**Topic Domain Classification**: Classified as **{topic_domain}** based on prominent terms ({kw_str}).",
+        f"Prompts average **{avg_prompt_len} words** with a unique vocabulary of **{vocab_size:,} distinct tokens**."
+    ]
+    if winner_share_str:
+        summary_parts.append(winner_share_str)
+        
+    executive_summary = "\n\n".join(summary_parts)
+    
+    return {
+        "total_records": total_records,
+        "prompts_count": prompts_count,
+        "reviews_count": reviews_count,
+        "avg_prompt_len": avg_prompt_len,
+        "vocab_size": vocab_size,
+        "topic_domain": topic_domain,
+        "top_keywords": top_keywords,
+        "top_winner": top_winner,
+        "executive_summary": executive_summary
+    }
