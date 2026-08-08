@@ -185,17 +185,22 @@ def parse_uploaded_dataset(file_path):
     col_review = find_col(["review", "reviews", "feedback", "comment", "comments", "user_review", "rating", "notes", "evaluation", "opinion"])
     col_type = find_col(["type", "record_type", "category", "kind"])
     
-    # Smart Fallback: If no prompt or review column matched by header name, select the text/string column with highest average length
+    # Smart Fallback: If no prompt or review column matched by header name, select the true text column (ignoring timestamps & IDs)
     if col_prompt is None and col_review is None:
+        ignored_keywords = ["tstamp", "timestamp", "date", "time", "id", "uuid", "created", "updated", "index", "count", "year", "month", "day", "hour"]
+        candidate_cols = [c for c in df_raw.columns if not any(k in str(c).lower() for k in ignored_keywords)]
+        
         best_col = None
-        max_avg_len = -1
-        for col in df_raw.columns:
-            str_lens = df_raw[col].astype(str).apply(len)
-            avg_l = str_lens.mean()
-            if avg_l > max_avg_len:
-                max_avg_len = avg_l
+        max_avg_word_count = -1
+        for col in (candidate_cols if candidate_cols else df_raw.columns):
+            # Calculate average word count instead of character length
+            word_counts = df_raw[col].astype(str).apply(lambda x: len(x.split()))
+            avg_words = word_counts.mean()
+            if avg_words > max_avg_word_count:
+                max_avg_word_count = avg_words
                 best_col = col
-        if best_col is not None and max_avg_len > 0:
+                
+        if best_col is not None and max_avg_word_count > 0:
             col_prompt = best_col
     
     records = []

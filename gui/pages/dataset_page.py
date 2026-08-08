@@ -255,9 +255,11 @@ class DatasetPage(ctk.CTkScrollableFrame):
             # 2. Filter English records
             df_new = filter_english_records(df_new)
             
-            # 3. Preprocess comparison records
-            df_comp = df_new[df_new["Type"] == "comparison"].copy().reset_index(drop=True)
-            df_clean = preprocess_dataframe(df_comp, "Prompt") if not df_comp.empty else pd.DataFrame()
+            # 3. Update global state and rebuild preprocessed data
+            self.state.df_records = df_new
+            self.state.df_clean = None
+            self.state.clear_cache()
+            self.state.get_clean_df()
             
             # 4. Save to persistent dataset.txt in project data directory
             dataset_txt_path = os.path.join(
@@ -265,11 +267,6 @@ class DatasetPage(ctk.CTkScrollableFrame):
                 "data", "dataset.txt"
             )
             save_dataframe_to_dataset_txt(df_new, dataset_txt_path)
-            
-            # 5. Update global state
-            self.state.df_records = df_new
-            self.state.df_clean = df_clean
-            self.state.clear_cache()
             
             logger.info(f"Successfully processed uploaded dataset ({len(df_new)} records). Saved to {dataset_txt_path}")
             

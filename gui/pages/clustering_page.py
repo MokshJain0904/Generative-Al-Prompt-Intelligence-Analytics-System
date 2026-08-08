@@ -171,7 +171,14 @@ class ClusteringPage(ctk.CTkScrollableFrame):
             # Check vectorizer
             if self.state.tfidf_matrix is None or self.state.vectorizer is None:
                 from sklearn.feature_extraction.text import TfidfVectorizer
-                texts = self.state.df_clean["clean_text"].tolist()
+                df_cl = self.state.get_clean_df()
+                if df_cl is None or df_cl.empty or "clean_text" not in df_cl.columns:
+                    self.after(0, self.loading.hide)
+                    return
+                texts = [str(t) for t in df_cl["clean_text"].dropna().tolist() if str(t).strip()]
+                if not texts:
+                    self.after(0, self.loading.hide)
+                    return
                 vec = TfidfVectorizer(max_features=None)
                 tfidf = vec.fit_transform(texts)
                 self.state.vectorizer = vec

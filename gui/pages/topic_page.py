@@ -171,13 +171,17 @@ class TopicPage(ctk.CTkScrollableFrame):
     def run_lda_model(self):
         """Thread worker."""
         try:
-            df_cl = self.state.df_clean
-            if df_cl is None or df_cl.empty:
+            df_cl = self.state.get_clean_df()
+            if df_cl is None or df_cl.empty or "clean_text" not in df_cl.columns:
                 self.after(0, self.loading.hide)
                 return
                 
             n_topics = int(self.slider_val.get())
-            lda_res = run_lda_topic_model(df_cl["clean_text"].tolist(), n_topics=n_topics)
+            texts = [str(t) for t in df_cl["clean_text"].dropna().tolist() if str(t).strip()]
+            if not texts:
+                self.after(0, self.loading.hide)
+                return
+            lda_res = run_lda_topic_model(texts, n_topics=n_topics)
             
             # Save in cache
             self.state.cache["lda"] = lda_res

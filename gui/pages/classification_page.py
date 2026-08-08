@@ -217,8 +217,8 @@ class ClassificationPage(ctk.CTkScrollableFrame):
     def run_model_train(self):
         """Worker thread."""
         try:
-            df_cl = self.state.df_clean
-            if df_cl is None or df_cl.empty:
+            df_cl = self.state.get_clean_df()
+            if df_cl is None or df_cl.empty or "clean_text" not in df_cl.columns:
                 self.after(0, self.loading.hide)
                 return
                 
