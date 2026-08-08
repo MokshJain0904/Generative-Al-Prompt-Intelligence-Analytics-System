@@ -120,35 +120,42 @@ class DashboardPage(ctk.CTkScrollableFrame):
     def update_kpis(self):
         """Extracts stats from AppState and populates metric fields."""
         df_rec = self.state.df_records
-        df_cl = self.state.df_clean
+        df_cl = self.state.get_clean_df()
         
         if df_rec is None or df_rec.empty:
             return
             
         total = len(df_rec)
-        prompts = len(df_rec[df_rec["Type"] == "comparison"])
+        prompts_df = df_rec[df_rec["Type"] == "comparison"]
+        prompts = len(prompts_df) if not prompts_df.empty else total
         reviews = len(df_rec[df_rec["Type"] == "review"])
         
-        # Average prompt length
+        # Average prompt / text length
         avg_len = 0.0
-        if prompts > 0:
-            avg_len = float(df_rec[df_rec["Type"] == "comparison"]["Prompt"].str.split().str.len().mean())
+        if not prompts_df.empty and "Prompt" in prompts_df.columns:
+            lens = prompts_df["Prompt"].astype(str).str.split().str.len()
+            avg_len = float(lens.mean()) if not lens.empty else 0.0
+        elif "Prompt" in df_rec.columns:
+            lens = df_rec["Prompt"].astype(str).str.split().str.len()
+            avg_len = float(lens.mean()) if not lens.empty else 0.0
             
         # Vocab count
         vocab_size = 0
-        if df_cl is not None and "clean_text" in df_cl.columns:
-            all_words = " ".join(df_cl["clean_text"].tolist()).split()
+        if df_cl is not None and not df_cl.empty and "clean_text" in df_cl.columns:
+            all_words = " ".join(df_cl["clean_text"].dropna().astype(str).tolist()).split()
             vocab_size = len(set(all_words))
             
         # Active models compared
-        models_count = 4 # ChatGPT, Claude, Gemini, Llama
+        winners_series = df_rec["Winner"].astype(str).str.strip() if "Winner" in df_rec.columns else pd.Series()
+        valid_winners = winners_series[~winners_series.isin(["", "nan", "none", "n/a", "tie", "Tie"])]
+        models_count = len(valid_winners.unique()) if not valid_winners.empty else "N/A"
         
         total_val = str(total)
         if getattr(self.state, "pre_filter_count", 0) > 0 and self.state.pre_filter_count != total:
             total_val = f"{self.state.pre_filter_count} → {total} (English)"
         self.card_total.update_value(total_val)
         self.card_prompts.update_value(prompts)
-        self.card_vocab.update_value(vocab_size)
+        self.card_vocab.update_value(f"{vocab_size:,}")
         self.card_avg_len.update_value(f"{avg_len:.1f} words")
         self.card_reviews.update_value(reviews)
         self.card_models.update_value(models_count)
@@ -169,15 +176,14 @@ class DashboardPage(ctk.CTkScrollableFrame):
             bars = ax.bar(
                 types.index.str.capitalize(), 
                 types.values, 
-                color=CHART_COLOR_SEQUENCE[:2],
+                color=CHART_COLOR_SEQUENCE[:len(types)],
                 width=0.4
             )
-            # Add text labels on top of bars
             for bar in bars:
                 height = bar.get_height()
                 ax.annotate(f'{height}',
                             xy=(bar.get_x() + bar.get_width() / 2, height),
-                            xytext=(0, 3),  # 3 points vertical offset
+                            xytext=(0, 3),
                             textcoords="offset points",
                             ha='center', va='bottom')
             ax.set_ylabel("Records Count")
@@ -186,17 +192,36 @@ class DashboardPage(ctk.CTkScrollableFrame):
         def plot_wins(fig, ax):
             df_comp = df_rec[df_rec["Type"] == "comparison"]
             if df_comp.empty:
-                ax.text(0.5, 0.5, "No winner data available.", ha="center", va="center")
-                return
+                df_comp = df_rec
                 
-            winners = df_comp["Winner"].value_counts()
+            winners = df_comp["Winner"].value_counts() if "Winner" in df_comp.columns else pd.Series()
+            
             # Standardize names
             mapped = {}
             for w, val in winners.items():
                 w_str = str(w).strip()
-                if not w_str or w_str.lower() == "tie":
+                if not w_str or w_str.lower() in ["nan", "none", "n/a"]:
+                    continue
+                if w_str.lower() == "tie":
                     w_str = "Tie"
                 mapped[w_str] = mapped.get(w_str, 0) + val
+                
+            if not mapped:
+                # Fallback: Draw Top Term Distribution if no Winner model column exists
+                df_cl = self.state.get_clean_df()
+                if df_cl is not None and not df_cl.empty and "clean_text" in df_cl.columns:
+                    from collections import Counter
+                    all_tokens = " ".join(df_cl["clean_text"].dropna().astype(str).tolist()).split()
+                    counts = Counter([w for w in all_tokens if len(w) > 2]).most_common(5)
+                    if counts:
+                        labels = [w for w, _ in counts]
+                        sizes = [c for _, c in counts]
+                        colors = [CHART_COLOR_SEQUENCE[i % len(CHART_COLOR_SEQUENCE)] for i in range(len(labels))]
+                        ax.pie(sizes, labels=labels, autopct='%1.1f%%', startangle=140, colors=colors, textprops={'fontsize': 8})
+                        return
+                        
+                ax.text(0.5, 0.5, "No winner data available.", ha="center", va="center")
+                return
                 
             # Group items with less than 3% vote share into "Other"
             total = sum(mapped.values())

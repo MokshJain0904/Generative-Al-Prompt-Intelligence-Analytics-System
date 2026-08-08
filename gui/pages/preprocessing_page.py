@@ -140,8 +140,8 @@ class PreprocessingPage(ctk.CTkScrollableFrame):
         
     def on_visible(self):
         """Precomputes metrics and loads selector dropdown."""
-        df_cl = self.state.df_clean
-        if df_cl is None or df_cl.empty:
+        df_cl = self.state.get_clean_df()
+        if df_cl is None or df_cl.empty or "clean_text" not in df_cl.columns:
             return
             
         # 1. Update overall preprocessing metrics
@@ -160,28 +160,29 @@ class PreprocessingPage(ctk.CTkScrollableFrame):
             
     def calculate_overall_metrics(self):
         """Calculates macro metrics for text preprocessing."""
-        df_cl = self.state.df_clean
-        if df_cl is None or df_cl.empty:
+        df_cl = self.state.get_clean_df()
+        if df_cl is None or df_cl.empty or "clean_text" not in df_cl.columns:
             return
             
-        total_raw_tokens = sum(df_cl["tokens"].apply(len))
-        unique_tokens = len(set(" ".join(df_cl["clean_text"].tolist()).split()))
+        total_raw_tokens = sum(df_cl["tokens"].apply(len)) if "tokens" in df_cl.columns else 0
+        all_clean = " ".join(df_cl["clean_text"].dropna().astype(str).tolist()).split()
+        unique_tokens = len(set(all_clean))
         
         # Stopwords filtered: tokens count - clean words count
-        total_clean_tokens = sum(df_cl["lemmatized"].apply(len))
-        stopwords_filtered = total_raw_tokens - total_clean_tokens
+        total_clean_tokens = sum(df_cl["lemmatized"].apply(len)) if "lemmatized" in df_cl.columns else len(all_clean)
+        stopwords_filtered = max(0, total_raw_tokens - total_clean_tokens)
         
-        avg_tokens = total_raw_tokens / len(df_cl)
+        avg_tokens = total_raw_tokens / len(df_cl) if len(df_cl) > 0 else 0.0
         
-        self.card_total_tok.update_value(total_raw_tokens)
-        self.card_unique_tok.update_value(unique_tokens)
-        self.card_stops.update_value(stopwords_filtered)
+        self.card_total_tok.update_value(f"{total_raw_tokens:,}")
+        self.card_unique_tok.update_value(f"{unique_tokens:,}")
+        self.card_stops.update_value(f"{stopwords_filtered:,}")
         self.card_avg_tok.update_value(f"{avg_tokens:.1f}")
         
     def _on_record_selected(self, val):
         """Updates inspector text containers for selected record."""
-        df_cl = self.state.df_clean
-        if df_cl is None or df_cl.empty:
+        df_cl = self.state.get_clean_df()
+        if df_cl is None or df_cl.empty or "clean_text" not in df_cl.columns:
             return
             
         try:
@@ -189,12 +190,14 @@ class PreprocessingPage(ctk.CTkScrollableFrame):
             idx = int(val.split("#")[1])
             row = df_cl.iloc[idx]
             
+            orig_val = row.get("Prompt") or row.get("combined_text") or row.get("Review") or ""
+            
             # Show original and cleaned text
             self.txt_original.delete("1.0", "end")
-            self.txt_original.insert("1.0", row["Prompt"])
+            self.txt_original.insert("1.0", str(orig_val))
             
             self.txt_cleaned.delete("1.0", "end")
-            self.txt_cleaned.insert("1.0", row["clean_text"])
+            self.txt_cleaned.insert("1.0", str(row["clean_text"]))
             
             # Display step-by-step token lists
             self.txt_tokens.delete("1.0", "end")

@@ -139,10 +139,10 @@ class NGramPage(ctk.CTkScrollableFrame):
     def run_counting(self):
         """Threaded count operations."""
         try:
-            df_cl = self.state.df_clean
+            df_cl = self.state.get_clean_df()
             df_rec = self.state.df_records
             
-            if df_cl is None or df_cl.empty:
+            if df_cl is None or df_cl.empty or "clean_text" not in df_cl.columns:
                 self.after(0, self.loading.hide)
                 return
                 

@@ -174,8 +174,8 @@ class AssociationPage(ctk.CTkScrollableFrame):
     def run_rules_mining(self):
         """Thread worker."""
         try:
-            df_cl = self.state.df_clean
-            if df_cl is None or df_cl.empty:
+            df_cl = self.state.get_clean_df()
+            if df_cl is None or df_cl.empty or "lemmatized" not in df_cl.columns:
                 self.after(0, self.loading.hide)
                 return
                 

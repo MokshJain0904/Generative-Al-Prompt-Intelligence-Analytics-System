@@ -191,7 +191,14 @@ class SimilarityPage(ctk.CTkScrollableFrame):
         """Thread worker."""
         try:
             from sklearn.feature_extraction.text import TfidfVectorizer
-            texts = self.state.df_clean["clean_text"].tolist()
+            df_cl = self.state.get_clean_df()
+            if df_cl is None or df_cl.empty or "clean_text" not in df_cl.columns:
+                self.after(0, self.loading.hide)
+                return
+            texts = [str(t) for t in df_cl["clean_text"].dropna().tolist() if str(t).strip()]
+            if not texts:
+                self.after(0, self.loading.hide)
+                return
             
             # Use dedicated TF-IDF vectorizer with all features for similarity analysis
             sim_vectorizer = TfidfVectorizer(max_features=None)
@@ -214,7 +221,7 @@ class SimilarityPage(ctk.CTkScrollableFrame):
     def load_results(self):
         """Populates layout frames and renders heatmap."""
         sim_mat = self.state.cache.get("similarity")
-        df_cl = self.state.df_clean
+        df_cl = self.state.get_clean_df()
         
         if sim_mat is None or df_cl is None or df_cl.empty:
             return

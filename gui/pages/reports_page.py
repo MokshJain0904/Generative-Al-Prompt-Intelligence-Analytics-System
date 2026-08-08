@@ -53,16 +53,16 @@ class ReportsPage(ctk.CTkFrame):
         self.inc_topics = ctk.BooleanVar(value=True)
         self.inc_association = ctk.BooleanVar(value=True)
         
-        self.cb_battle = ctk.CTkCheckBox(self.config_panel, text="Model Battle Stats", variable=self.inc_battle, font=FONTS["caption"], text_color=COLORS["text_primary"], hover_color=COLORS["hover"], progress_color=COLORS["primary"], command=self.refresh_preview)
+        self.cb_battle = ctk.CTkCheckBox(self.config_panel, text="Model Battle Stats", variable=self.inc_battle, font=FONTS["caption"], text_color=COLORS["text_primary"], hover_color=COLORS["hover"], fg_color=COLORS["primary"], command=self.refresh_preview)
         self.cb_battle.pack(side="left", padx=20, pady=(4, 15))
         
-        self.cb_sentiment = ctk.CTkCheckBox(self.config_panel, text="Review Sentiment Scores", variable=self.inc_sentiment, font=FONTS["caption"], text_color=COLORS["text_primary"], hover_color=COLORS["hover"], progress_color=COLORS["primary"], command=self.refresh_preview)
+        self.cb_sentiment = ctk.CTkCheckBox(self.config_panel, text="Review Sentiment Scores", variable=self.inc_sentiment, font=FONTS["caption"], text_color=COLORS["text_primary"], hover_color=COLORS["hover"], fg_color=COLORS["primary"], command=self.refresh_preview)
         self.cb_sentiment.pack(side="left", padx=20, pady=(4, 15))
         
-        self.cb_topics = ctk.CTkCheckBox(self.config_panel, text="LDA Topic Modeling", variable=self.inc_topics, font=FONTS["caption"], text_color=COLORS["text_primary"], hover_color=COLORS["hover"], progress_color=COLORS["primary"], command=self.refresh_preview)
+        self.cb_topics = ctk.CTkCheckBox(self.config_panel, text="LDA Topic Modeling", variable=self.inc_topics, font=FONTS["caption"], text_color=COLORS["text_primary"], hover_color=COLORS["hover"], fg_color=COLORS["primary"], command=self.refresh_preview)
         self.cb_topics.pack(side="left", padx=20, pady=(4, 15))
         
-        self.cb_association = ctk.CTkCheckBox(self.config_panel, text="Association Rules", variable=self.inc_association, font=FONTS["caption"], text_color=COLORS["text_primary"], hover_color=COLORS["hover"], progress_color=COLORS["primary"], command=self.refresh_preview)
+        self.cb_association = ctk.CTkCheckBox(self.config_panel, text="Association Rules", variable=self.inc_association, font=FONTS["caption"], text_color=COLORS["text_primary"], hover_color=COLORS["hover"], fg_color=COLORS["primary"], command=self.refresh_preview)
         self.cb_association.pack(side="left", padx=20, pady=(4, 15))
         
         # 2. Main Center: Preview Pane

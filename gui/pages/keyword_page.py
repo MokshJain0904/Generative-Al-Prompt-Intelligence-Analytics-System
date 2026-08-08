@@ -131,12 +131,16 @@ class KeywordPage(ctk.CTkScrollableFrame):
     def run_computation(self):
         """Asynchronous execution thread."""
         try:
-            df_cl = self.state.df_clean
-            if df_cl is None or df_cl.empty:
+            df_cl = self.state.get_clean_df()
+            if df_cl is None or df_cl.empty or "clean_text" not in df_cl.columns:
                 self.after(0, self.loading.hide)
                 return
                 
-            texts = df_cl["clean_text"].tolist()
+            texts = [str(t) for t in df_cl["clean_text"].dropna().tolist() if str(t).strip()]
+            if not texts:
+                self.after(0, self.loading.hide)
+                return
+
             vectorizer, tfidf, df_words = analyze_keywords(texts, max_features=300)
             
             # Save to cache
@@ -146,7 +150,7 @@ class KeywordPage(ctk.CTkScrollableFrame):
             
             self.after(0, self.load_results)
         except Exception as e:
-            logger.error(f"Error computing keywords: {e}")
+            logger.error(f"Error computing keywords: {e}", exc_info=True)
         finally:
             self.after(0, self.loading.hide)
             
