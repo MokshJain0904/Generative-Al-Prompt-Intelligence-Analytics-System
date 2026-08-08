@@ -100,13 +100,19 @@ class GenAIApp(ctk.CTk):
             self.update_splash_status("Loading data/dataset.txt...", 0.6)
             dataset_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "dataset.txt")
             
-            if not os.path.exists(dataset_path):
-                # Critical check: if missing, run converter to build it!
-                logger.warning(f"dataset.txt not found at {dataset_path}. Re-running generator...")
+            if not os.path.exists(dataset_path) or os.path.getsize(dataset_path) == 0:
+                # Critical check: if missing or empty, run converter to build it!
+                logger.warning(f"dataset.txt not found or empty at {dataset_path}. Re-running generator...")
                 from scripts.convert_lmsys_dataset import run_conversion
                 run_conversion()
                 
             df = parse_dataset(dataset_path)
+            if df.empty:
+                logger.warning("Parsed dataset was empty. Forcing conversion...")
+                from scripts.convert_lmsys_dataset import run_conversion
+                run_conversion()
+                df = parse_dataset(dataset_path)
+                
             from core.preprocessing import filter_english_records
             df = filter_english_records(df)
             self.app_state.df_records = df

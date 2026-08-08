@@ -24,7 +24,7 @@ def parse_dataset(file_path):
     if not os.path.exists(file_path):
         raise FileNotFoundError(f"Dataset file not found at {file_path}")
         
-    with open(file_path, "r", encoding="utf-8") as f:
+    with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
         content = f.read()
         
     # Split by dashes delimiter (e.g. ---------------------)
@@ -50,8 +50,8 @@ def parse_dataset(file_path):
                 })
         elif "Prompt:" in block:
             # Comparison Block parsing
-            prompt_match = re.search(r'Prompt:\s*(.*?)\s*(?=Response:)', block, re.DOTALL)
-            response_match = re.search(r'Response:\s*(.*?)\s*(?=Winner:)', block, re.DOTALL)
+            prompt_match = re.search(r'Prompt:\s*(.*?)\s*(?=Response:|$)', block, re.DOTALL)
+            response_match = re.search(r'Response:\s*(.*?)\s*(?=Winner:|$)', block, re.DOTALL)
             winner_match = re.search(r'Winner:\s*(.*)', block, re.DOTALL)
             
             prompt = prompt_match.group(1).strip() if prompt_match else ""
@@ -62,6 +62,20 @@ def parse_dataset(file_path):
                 "Prompt": prompt,
                 "Response": response,
                 "Winner": winner,
+                "Review": "",
+                "Type": "comparison"
+            })
+            
+    # Fallback for simple line-by-line or paragraph text files without block headers
+    if not records and content.strip():
+        paragraphs = [p.strip() for p in content.split("\n\n") if p.strip()]
+        if not paragraphs:
+            paragraphs = [line.strip() for line in content.splitlines() if line.strip()]
+        for p in paragraphs:
+            records.append({
+                "Prompt": p,
+                "Response": "",
+                "Winner": "",
                 "Review": "",
                 "Type": "comparison"
             })
@@ -79,3 +93,138 @@ def parse_dataset(file_path):
         df = pd.DataFrame(columns=["Prompt", "Response", "Winner", "Review", "Type"])
         
     return df
+
+def save_dataframe_to_dataset_txt(df, output_path):
+    """
+    Serializes a standardized records DataFrame into the dataset.txt block format.
+    
+    Args:
+        df (pd.DataFrame): DataFrame with columns ['Prompt', 'Response', 'Winner', 'Review', 'Type']
+        output_path (str): File destination path for saving dataset.txt.
+    """
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    blocks = []
+    
+    for _, row in df.iterrows():
+        rec_type = str(row.get("Type", "comparison")).lower()
+        if rec_type == "review" or (row.get("Review") and not row.get("Prompt")):
+            review_text = str(row.get("Review", "")).strip()
+            if review_text:
+                blocks.append(f"User Review:\n{review_text}")
+        else:
+            prompt = str(row.get("Prompt", "")).strip()
+            response = str(row.get("Response", "")).strip()
+            winner = str(row.get("Winner", "")).strip()
+            if prompt or response or winner:
+                blocks.append(f"Prompt:\n{prompt}\n\nResponse:\n{response}\n\nWinner:\n{winner}")
+                
+    separator = "\n\n" + "-" * 40 + "\n\n"
+    content = separator.join(blocks)
+    
+    with open(output_path, "w", encoding="utf-8") as f:
+        f.write(content)
+        
+    return output_path
+
+def parse_uploaded_dataset(file_path):
+    """
+    Reads an uploaded dataset file (.txt, .csv, .tsv, .json, .parquet, .xlsx),
+    normalizes columns to standard schema ['Prompt', 'Response', 'Winner', 'Review', 'Type'],
+    and returns the structured DataFrame.
+    
+    Args:
+        file_path (str): Path to the uploaded file.
+        
+    Returns:
+        pd.DataFrame: Structured records dataframe.
+    """
+    if not os.path.exists(file_path):
+        raise FileNotFoundError(f"File not found: {file_path}")
+        
+    ext = os.path.splitext(file_path)[1].lower()
+    
+    if ext == ".txt":
+        return parse_dataset(file_path)
+        
+    # Tabular file formats parsing
+    if ext == ".csv":
+        df_raw = pd.read_csv(file_path)
+    elif ext == ".tsv":
+        df_raw = pd.read_csv(file_path, sep="\t")
+    elif ext in [".json", ".jsonl"]:
+        lines = ext == ".jsonl"
+        try:
+            df_raw = pd.read_json(file_path, lines=lines)
+        except Exception:
+            df_raw = pd.read_json(file_path)
+    elif ext == ".parquet":
+        df_raw = pd.read_parquet(file_path)
+    elif ext in [".xlsx", ".xls"]:
+        df_raw = pd.read_excel(file_path)
+    else:
+        # Attempt standard CSV fallback
+        df_raw = pd.read_csv(file_path)
+        
+    if df_raw.empty:
+        return pd.DataFrame(columns=["Prompt", "Response", "Winner", "Review", "Type"])
+        
+    # Normalize column names for flexible matching
+    cols = {str(c).strip(): c for c in df_raw.columns}
+    cols_lower = {str(c).strip().lower(): c for c in df_raw.columns}
+    
+    # Helper to find first matching column
+    def find_col(candidates):
+        for c in candidates:
+            if c in cols_lower:
+                return cols_lower[c]
+        return None
+        
+    col_prompt = find_col(["prompt", "prompts", "instruction", "instructions", "question", "questions", "user_prompt", "input", "text", "query", "queries", "content", "body", "message", "utterance", "user_input", "context", "description", "statement"])
+    col_response = find_col(["response", "responses", "answer", "answers", "output", "outputs", "assistant_response", "model_response", "completion", "completions", "result", "results", "reply", "model_output", "generated_text"])
+    col_winner = find_col(["winner", "winner_model", "choice", "label", "model_a_win", "selected_model", "best_model", "winning_model", "preference", "score"])
+    col_review = find_col(["review", "reviews", "feedback", "comment", "comments", "user_review", "rating", "notes", "evaluation", "opinion"])
+    col_type = find_col(["type", "record_type", "category", "kind"])
+    
+    # Smart Fallback: If no prompt or review column matched by header name, select the text/string column with highest average length
+    if col_prompt is None and col_review is None:
+        best_col = None
+        max_avg_len = -1
+        for col in df_raw.columns:
+            str_lens = df_raw[col].astype(str).apply(len)
+            avg_l = str_lens.mean()
+            if avg_l > max_avg_len:
+                max_avg_len = avg_l
+                best_col = col
+        if best_col is not None and max_avg_len > 0:
+            col_prompt = best_col
+    
+    records = []
+    for _, row in df_raw.iterrows():
+        prompt = str(row[col_prompt]).strip() if col_prompt and pd.notna(row[col_prompt]) else ""
+        response = str(row[col_response]).strip() if col_response and pd.notna(row[col_response]) else ""
+        winner = str(row[col_winner]).strip() if col_winner and pd.notna(row[col_winner]) else ""
+        review = str(row[col_review]).strip() if col_review and pd.notna(row[col_review]) else ""
+        
+        # Determine record type
+        if col_type and pd.notna(row[col_type]):
+            rec_type = str(row[col_type]).strip().lower()
+        else:
+            rec_type = "review" if review and not prompt else "comparison"
+            
+        # Ignore completely empty rows
+        if not prompt and not response and not review:
+            continue
+            
+        records.append({
+            "Prompt": prompt,
+            "Response": response,
+            "Winner": winner,
+            "Review": review,
+            "Type": rec_type
+        })
+        
+    df_result = pd.DataFrame(records)
+    if df_result.empty:
+        df_result = pd.DataFrame(columns=["Prompt", "Response", "Winner", "Review", "Type"])
+    return df_result
+
