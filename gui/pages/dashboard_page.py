@@ -375,8 +375,9 @@ class DashboardPage(ctk.CTkScrollableFrame):
             self.after(0, self.draw_charts)
             
         except Exception as e:
+            err_str = str(e)
             logger.error(f"Pipeline error: {e}", exc_info=True)
             self.after(0, lambda: self.app.topbar.set_status(False, "Error"))
-            self.after(0, lambda: self.app.update_status(f"Pipeline Failed: {e}"))
+            self.after(0, lambda msg=err_str: self.app.update_status(f"Pipeline Failed: {msg}"))
         finally:
             self.after(0, self.loading.hide)
